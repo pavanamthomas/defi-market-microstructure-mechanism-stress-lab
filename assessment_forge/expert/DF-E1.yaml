@@ -1,0 +1,63 @@
+id: DF-E1
+repository: defi-market-microstructure-mechanism-stress-lab
+domain: Tokenomics & Decentralized Finance
+subdomain: LOB vs AMM
+difficulty: Expert
+learning_objective: Stale LOB quote vs stale AMM curve — analogy is partial.
+stem: |
+  A limit-order LP can be picked off when their quote is stale relative to
+  a public jump. An AMM LP can lose to arb when the curve lags an external
+  price. A student writes “LVR is exactly the AMMs version of adverse
+  selection on a stale bid, so the mechanisms are identical.” Which is licensed?
+options:
+  A: "Identical: both are PIN."
+  B: "The analogy is useful for 'stale price, informed (or arb) flow, LP loss' and breaks on price-setting, withdrawal, inventory path, and priority. LVR is a rebalancing benchmark, not a Glosten–Milgrom μ."
+  C: "AMMs have no adverse selection because the curve is deterministic."
+  D: "LOBs have no impact because they have a spread."
+  E: "The student is right once we set fee=0."
+  F: "Concentrated liquidity makes the analogy exact."
+  G: "Health factors unify the two."
+  H: "Because this lab does not import the LOB engine, the comparison is forbidden."
+  I: "Kyle λ on the AMM is the spread of the LOB."
+  J: "Arb cannot harm LPs if it improves efficiency."
+correct_option: B
+solution_summary: Partial analogy, documented in docs/LOB_VS_AMM_LIQUIDITY_SUPPLY.md. No code dependency on the other repository.
+derivation: |
+  Shared: stale quote/curve, pickup by faster traders, compensation via spread or fee.
+  Breaks: discrete quotes vs deterministic curve; cancel/withdraw; FIFO vs anyone-can-arb; LVR vs GM μ.
+assumptions:
+  - conceptual comparison, not a pooled estimator
+distractor_rationales:
+  A: PIN is not either object here.
+  C: Deterministic and still adversarially timed.
+  D: LOBs have impact when you walk.
+  E: Fees change magnitudes, not identity.
+  F: CL changes inventory, not the category.
+  G: Lending is a third mechanism.
+  H: A written analogy does not require an import.
+  I: Units differ.
+  J: DF-B2.
+misconception_tags:
+  A: INVENTORY_VS_INFORMATION
+  C: VIOLATED_ASSUMPTION
+  D: MIDPRICE_VS_EXECUTABLE_PRICE
+  E: VIOLATED_ASSUMPTION
+  F: VIOLATED_ASSUMPTION
+  G: LIQUIDATION_VS_INSOLVENCY
+  H: VIOLATED_ASSUMPTION
+  I: WRONG_DENOMINATOR
+  J: MEV_VS_ARBITRAGE
+difficulty_rationale: Cross-domain identification. Postgraduate.
+uniqueness_audit: If the stem defined LVR as 'exactly GM μ', it would be a defective hidden identity. It asks about a student's collapse of the two.
+references:
+  - Glosten and Milgrom 1985, JFE.
+  - Milionis et al., LVR, 2022.
+  - Angeris and Chitra, CFMM oracles.
+verification:
+  primary: docs/LOB_VS_AMM_LIQUIDITY_SUPPLY.md
+  invariant: no Python import of mmxlab
+  independent: "list of where the analogy breaks is in that file"
+revision_notes: initial
+option_flip_map:
+  current: B
+  if_a_theorem_equates_LVR_to_a_defined_AS_loss_under_named_assumptions: restem to those assumptions; do not silently equate

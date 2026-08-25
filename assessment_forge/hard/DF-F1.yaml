@@ -1,0 +1,60 @@
+id: DF-F1
+repository: defi-market-microstructure-mechanism-stress-lab
+domain: Tokenomics & Decentralized Finance
+subdomain: concentrated liquidity
+difficulty: Hard
+learning_objective: Capital efficiency trades off inventory when price leaves the range.
+stem: |
+  v3-style toy: L=10,000, p=1, range [0.5, 2]. In-range value ≈ 5,858 vs
+  full-range value ≈ 20,000 (same L). At p=3 the position is all Y.
+  Which is licensed?
+options:
+  A: "Concentrated liquidity is free efficiency with no inventory change."
+  B: "Same L posts less capital in a band, so a given trade moves p more if this is the active liquidity. Outside the band the LP is one-sided."
+  C: "At p=3 the position is still 50/50."
+  D: "This is bit-for-bit Uniswap v3 production."
+  E: "full-range value in the JSON is a live TVL figure."
+  F: "HF=0.96 is why the range is [0.5,2]."
+  G: "xy=k is false inside the band."
+  H: "Leaving the range is IL=0."
+  I: "Anyone can withdraw without changing inventory because L is constant."
+  J: "The 0.29 value_ratio means 71% fee APR."
+correct_option: B
+solution_summary: Efficiency vs being all Y above pb. Not a production v3 claim.
+derivation: |
+  amounts() at p>=pb → x=0. capital_efficiency value_ratio≈0.29.
+assumptions:
+  - simplified virtual reserves
+  - not tick-level v3
+distractor_rationales:
+  A: Inventory path changes.
+  C: All Y above pb.
+  D: Explicitly not.
+  E: Synthetic.
+  F: Unrelated module.
+  G: Virtual reserves still a local product form.
+  H: One-sided is a large relative-price event vs hold.
+  I: Withdrawal is not modelled as free option without inventory.
+  J: Ratio is capital in-range, not APR.
+misconception_tags:
+  A: VIOLATED_ASSUMPTION
+  C: WRONG_INFORMATION_SET
+  D: VIOLATED_ASSUMPTION
+  E: CORRELATION_VS_CAUSATION
+  F: LIQUIDATION_VS_INSOLVENCY
+  G: VIOLATED_ASSUMPTION
+  H: IL_VS_LVR
+  I: VIOLATED_ASSUMPTION
+  J: WRONG_DENOMINATOR
+difficulty_rationale: Efficiency vs inventory. Advanced undergraduate.
+uniqueness_audit: If the range were [1e-12, 1e12], B's 'less capital' vanishes. Stem is [0.5,2].
+references:
+  - Uniswap v3 whitepaper, concentrated liquidity (Adams et al.).
+verification:
+  primary: reports/concentrated.json
+  invariant: tests/test_il_lvr_lending.py::test_cl_exits_range
+  independent: "p>=pb ⇒ x=0 in amounts()"
+revision_notes: initial
+option_flip_map:
+  current: B
+  if_full_range: efficiency gap dies

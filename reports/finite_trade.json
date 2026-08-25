@@ -1,0 +1,44 @@
+{
+  "sizes": [
+    {
+      "dx": 0.01,
+      "spot0": 1.0,
+      "naive_dy": 0.01,
+      "true_dy": 0.009999989999414538,
+      "average": 0.9999989999414538,
+      "rel_error": 1.0000595463355821e-06,
+      "spot_after": 0.999998000003
+    },
+    {
+      "dx": 1.0,
+      "spot0": 1.0,
+      "naive_dy": 1.0,
+      "true_dy": 0.999900009999692,
+      "average": 0.999900009999692,
+      "rel_error": 9.999999930798723e-05,
+      "spot_after": 0.9998000299960005
+    },
+    {
+      "dx": 100.0,
+      "spot0": 1.0,
+      "naive_dy": 100.0,
+      "true_dy": 99.00990099009869,
+      "average": 0.9900990099009869,
+      "rel_error": 0.010000000000003307,
+      "spot_after": 0.9802960494069209
+    },
+    {
+      "dx": 2000.0,
+      "spot0": 1.0,
+      "naive_dy": 2000.0,
+      "true_dy": 1666.666666666666,
+      "average": 0.833333333333333,
+      "rel_error": 0.20000000000000043,
+      "spot_after": 0.6944444444444445
+    }
+  ],
+  "tiny_rel_error": 1.0000595463355821e-06,
+  "large_rel_error": 0.20000000000000043,
+  "tiny_rounds_equal_4dp": true,
+  "licensed": "spot is right; using it for finite size is not"
+}

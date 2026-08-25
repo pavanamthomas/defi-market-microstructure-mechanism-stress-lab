@@ -1,0 +1,56 @@
+# Flagship: the liquidation that moves its own trigger
+
+## 1. Question
+
+When does a local pricing mechanism amplify rather than merely transmit an external shock?
+
+## 2. System
+
+CPMM (x=y=10,000, fee 0.003). Three borrowers, collateral X, debt Y, threshold 0.8. Liquidators seize X and *sell it into the same pool*. Oracle ∈ {spot, TWAP, delayed}.
+
+## 3. Assumptions
+
+Toy sequencer. No chain. Close factor 0.5. Penalty 5%. External arb to `shock × p0` then liquidations.
+
+## 4–5. Equations
+
+HF = (collateral × p × 0.8) / debt. Liquidatable iff HF<1.
+Fee-on-input CPMM as in `Pool.sell_x`.
+
+## 6. Baseline / shock
+
+Warm-up pushes. External price ×0.55.
+
+## 7–10. Oracle and second round
+
+Spot oracle: 3 liquidations, p_end=0.527 < 0.55.
+Delayed, brief dip: 1 liquidation, p_end=0.546.
+The extra dump is X sold into xy=k, not a second external shock.
+
+## 11. Alternative oracle
+
+`compare_oracles()`. Delayed is not uniformly safer. It skipped liquidations by being stale.
+
+## 12. Independent checks
+
+k accounting per swap. HF arithmetic 120×0.8/100=0.96. Tests in `test_cascade.py`.
+
+## 13. Sensitivity
+
+Deeper pool, smaller close factor, TWAP window: `redesign_table()`. On the current shock, n_liq_events can sit still while p_end moves — a ranking of “how many events” is not a ranking of “how far p moved.”
+
+## 14. Limits
+
+One pool, one collateral, no bad-debt socialisation, no live liquidator competition.
+
+## 15. Assessment
+
+DF-C2.
+
+## 16. Recruiter
+
+What would falsify feedback? Stop selling seized X into this AMM.
+
+## Before you run
+
+Predict whether p_end is below the external arb price after the first liquidation. Then `python -m defxlab cases`.

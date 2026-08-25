@@ -1,0 +1,60 @@
+id: DF-B1
+repository: defi-market-microstructure-mechanism-stress-lab
+domain: Tokenomics & Decentralized Finance
+subdomain: impermanent loss
+difficulty: Medium
+learning_objective: IL is relative to a hold, not 'lost money'.
+stem: |
+  Fee-free CPMM, x0=y0=100, p0=1 (Y per X). External p1=2, pool arbed.
+  V0=200, V_lp=2√(k p1)=282.84, V_hold=300, IL=V_lp/V_hold−1≈−5.72%.
+  Which is licensed?
+options:
+  A: "The LP lost 5.72% of their initial 200, so they have 188.56."
+  B: "The LP underperformed a static hold but the position is worth more Y than at t=0."
+  C: "IL is always an absolute loss in the numeraire."
+  D: "Because V_lp>V0 there was no IL."
+  E: "IL equals LVR here because both are negative."
+  F: "Arbitrage stole 17.16 from the hold without moving the spot to 2."
+  G: "The formula 2√r/(1+r)−1 does not apply at r=2."
+  H: "Fees must be negative to get V_lp>V0."
+  I: "This cannot happen if Y is the numeraire."
+  J: "Health factor below 1 caused the IL."
+correct_option: B
+solution_summary: Relative gap vs hold is negative; absolute Y value rose with p.
+derivation: |
+  r=2, 2√2/3−1≈−0.0572. V_lp=2√200≈282.84>200. Hold=100*2+100=300.
+assumptions:
+  - Y numeraire
+  - fee-free arb to p1
+distractor_rationales:
+  A: Applies IL to V0 instead of V_hold.
+  C: Contradicted by V_lp>V0.
+  D: IL is vs hold, not vs V0.
+  E: LVR uses a rebalancer, not a hold.
+  F: Spot is 2 by construction; the 17 is hold−LP.
+  G: It does apply.
+  H: No fees in this stem.
+  I: The calculation is in Y.
+  J: No lending.
+misconception_tags:
+  A: WRONG_BENCHMARK
+  C: IL_VS_LVR
+  D: WRONG_BENCHMARK
+  E: IL_VS_LVR
+  F: SPOT_VS_TWAP
+  G: VIOLATED_ASSUMPTION
+  H: VIOLATED_ASSUMPTION
+  I: WRONG_DENOMINATOR
+  J: LIQUIDATION_VS_INSOLVENCY
+difficulty_rationale: Benchmark distinction. Intro/advanced undergraduate.
+uniqueness_audit: If the stem asked only 'is V_lp>V0', D's first clause is true but 'no IL' is false. B is the full licensed sentence.
+references:
+  - Angeris, Kao, Chiang, Noyes, Chitra, An analysis of Uniswap markets.
+verification:
+  primary: reports/il.json
+  invariant: tests/test_il.py::test_absolute_up_relative_down
+  independent: "2*sqrt(2)/3 - 1"
+revision_notes: initial
+option_flip_map:
+  current: B
+  if_numeraire_is_a_third_asset_that_fell_enough: absolute Y-gain may reverse; restem

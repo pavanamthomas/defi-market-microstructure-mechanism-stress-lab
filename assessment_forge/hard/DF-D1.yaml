@@ -1,0 +1,60 @@
+id: DF-D1
+repository: defi-market-microstructure-mechanism-stress-lab
+domain: Tokenomics & Decentralized Finance
+subdomain: transaction ordering
+difficulty: Hard
+learning_objective: Valid orderings can change liquidation size; k still holds per swap.
+stem: |
+  Toy block, fee-free pool x=y=1,000, one liquidatable position. Sequence A:
+  arb to p_ext=0.7 then liquidate. Sequence B: liquidate then arb to 0.7.
+  End spots differ (≈0.62 vs 0.70). Which is licensed?
+options:
+  A: "One of the sequences is an invalid block and must be discarded."
+  B: "Both are valid in this sequencer. Intermediate liquidation uses a different price, so the path of p is not an invariant. Each swap still obeys xy=k."
+  C: "k after the whole block must match k at the start because order cannot matter."
+  D: "This is instructions for sandwiching a live pool."
+  E: "End spots cannot differ if p_ext is the same."
+  F: "OEV is identical to PIN."
+  G: "The liquidation in B cannot fire because HF uses a TWAP of length 10,000."
+  H: "Average execution price equals spot in both sequences."
+  I: "Concentrated liquidity is required for the gap."
+  J: "The difference is a rounding bug in IEEE floats only."
+correct_option: B
+solution_summary: Non-commuting trades. Path-dependent intermediates; per-swap invariant holds.
+derivation: |
+  ordering_gap: end_price_differs true. 0.62 vs 0.70.
+assumptions:
+  - toy sequencer
+  - liquidation sells X if HF<1 at the current spot
+distractor_rationales:
+  A: Both allowed by construction.
+  C: Fee-free k is per swap; arb+liq change reserves differently.
+  D: Forbidden framing; the module is economic path-dependence.
+  E: Contradicted by the numbers.
+  F: Category error.
+  G: Stem uses spot.
+  H: Finite sells.
+  I: Full-range pool.
+  J: Difference is ~0.08, not ulp.
+misconception_tags:
+  A: VIOLATED_ASSUMPTION
+  C: VIOLATED_ASSUMPTION
+  D: MEV_VS_ARBITRAGE
+  E: WRONG_TIMING
+  F: INVENTORY_VS_INFORMATION
+  G: SPOT_VS_TWAP
+  H: MARGINAL_VS_AVERAGE
+  I: VIOLATED_ASSUMPTION
+  J: APPROXIMATION_OUTSIDE_RANGE
+difficulty_rationale: Path dependence vs invariant. Advanced undergraduate / postgraduate.
+uniqueness_audit: If liquidation size were fixed in X shares independent of price, end p after arb might match. It is HF-and-price dependent.
+references:
+  - Flash Boys 2.0 (Daian et al.) on ordering; cited as economic literature, not as an exploit guide.
+verification:
+  primary: reports/ordering.json
+  invariant: tests/test_cascade.py::test_ordering_changes_end_price
+  independent: "liq size depends on p used for HF"
+revision_notes: initial
+option_flip_map:
+  current: B
+  if_liq_size_fixed_in_X: end p after identical arb may match; restem

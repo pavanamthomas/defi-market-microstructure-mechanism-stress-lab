@@ -1,0 +1,265 @@
+{
+  "finite_trade": {
+    "sizes": [
+      {
+        "dx": 0.01,
+        "spot0": 1.0,
+        "naive_dy": 0.01,
+        "true_dy": 0.009999989999414538,
+        "average": 0.9999989999414538,
+        "rel_error": 1.0000595463355821e-06,
+        "spot_after": 0.999998000003
+      },
+      {
+        "dx": 1.0,
+        "spot0": 1.0,
+        "naive_dy": 1.0,
+        "true_dy": 0.999900009999692,
+        "average": 0.999900009999692,
+        "rel_error": 9.999999930798723e-05,
+        "spot_after": 0.9998000299960005
+      },
+      {
+        "dx": 100.0,
+        "spot0": 1.0,
+        "naive_dy": 100.0,
+        "true_dy": 99.00990099009869,
+        "average": 0.9900990099009869,
+        "rel_error": 0.010000000000003307,
+        "spot_after": 0.9802960494069209
+      },
+      {
+        "dx": 2000.0,
+        "spot0": 1.0,
+        "naive_dy": 2000.0,
+        "true_dy": 1666.666666666666,
+        "average": 0.833333333333333,
+        "rel_error": 0.20000000000000043,
+        "spot_after": 0.6944444444444445
+      }
+    ],
+    "tiny_rel_error": 1.0000595463355821e-06,
+    "large_rel_error": 0.20000000000000043,
+    "tiny_rounds_equal_4dp": true,
+    "licensed": "spot is right; using it for finite size is not"
+  },
+  "il": {
+    "p0": 1.0,
+    "p1": 2.0,
+    "r": 2.0,
+    "x1": 70.71067811865476,
+    "y1": 141.4213562373095,
+    "v0": 200.0,
+    "v_lp": 282.842712474619,
+    "v_hold": 300.0,
+    "il": -0.057190958417936644,
+    "il_formula": -0.05719095841793653,
+    "absolute_gain": 82.84271247461902,
+    "underperformed_hold": true,
+    "licensed": "relative IL negative, absolute value in Y still up"
+  },
+  "lvr": {
+    "p0": 1.0,
+    "p_end": 0.28235432840113867,
+    "lp_end": 106.2740473306891,
+    "rebalanced_end": 109.07295448513939,
+    "hold_end": 128.23543284011387,
+    "il": -0.17125832558936038,
+    "lvr_proxy": 2.7989071544502906,
+    "fee": 0.0,
+    "lp_trails_rebalancer": true
+  },
+  "solvent_liquidatable": {
+    "price": 1.0,
+    "value": 120.0,
+    "equity": 20.0,
+    "health": 0.96,
+    "liquidatable": true,
+    "insolvent": false,
+    "licensed": true
+  },
+  "cascade_spot": {
+    "n_liquidated": 3,
+    "p_end": 0.5270928488407701,
+    "amplification": 0.9583506342559456,
+    "liquidated": [
+      "tight",
+      "mid",
+      "wide"
+    ]
+  },
+  "oracles": {
+    "brief_dip": {
+      "spot": {
+        "n_liquidated": 3,
+        "p_end": 0.5270928488407701,
+        "amplification": 0.9583506342559456
+      },
+      "twap": {
+        "n_liquidated": 3,
+        "p_end": 0.5320269939787511,
+        "amplification": 0.9673218072340928
+      },
+      "delayed": {
+        "n_liquidated": 1,
+        "p_end": 0.5457502422352094,
+        "amplification": 0.9922731677003807
+      }
+    },
+    "persistent": {
+      "spot": {
+        "n_liquidated": 3,
+        "p_end": 0.3810739450536031,
+        "amplification": 0.9526848626340076
+      },
+      "twap": {
+        "n_liquidated": 2,
+        "p_end": 0.3931781029879035,
+        "amplification": 0.9829452574697587
+      },
+      "delayed": {
+        "n_liquidated": 1,
+        "p_end": 0.3973625534752438,
+        "amplification": 0.9934063836881094
+      }
+    },
+    "licensed_sentence": "A longer TWAP can skip a brief dip and still liquidate later into a thinner book on a persistent crash. Safer against one shock process is not safer against the other."
+  },
+  "ordering": {
+    "arb_then_liq": {
+      "order": [
+        "arb",
+        "liquidate"
+      ],
+      "p0": 1.0,
+      "p_end": 0.6197780906967449,
+      "hf_end": 0.4462402253016564,
+      "debt_end": 50.0,
+      "log": [
+        {
+          "step": "arb",
+          "spot": 0.7
+        },
+        {
+          "step": "liquidate",
+          "spot": 0.6197780906967449,
+          "seize": 75.0
+        }
+      ]
+    },
+    "liq_then_arb": {
+      "order": [
+        "liquidate",
+        "arb"
+      ],
+      "p0": 1.0,
+      "p_end": 0.7,
+      "hf_end": 0.7560000000000001,
+      "debt_end": 50.0,
+      "log": [
+        {
+          "step": "liquidate",
+          "spot": 0.9027256673117394,
+          "seize": 52.5
+        },
+        {
+          "step": "arb",
+          "spot": 0.7
+        }
+      ]
+    },
+    "end_price_differs": true,
+    "licensed_sentence": "Both orderings are valid in this toy sequencer. Intermediate liquidation size depends on whether arb moved the oracle-spot first. k accounting still holds per swap. This is not a sandwich on a live AMM."
+  },
+  "redesign": {
+    "variants": {
+      "baseline": {
+        "n_liq_events": 5,
+        "p_end": 0.49163812359425285,
+        "amplification": 0.9832762282600016,
+        "config": {
+          "x": 10000.0,
+          "fee": 0.003,
+          "window": 1,
+          "close_factor": 0.5,
+          "threshold": 0.8,
+          "shock": 0.5
+        }
+      },
+      "deeper_pool": {
+        "n_liq_events": 5,
+        "p_end": 0.49831065051017376,
+        "amplification": 0.9966212818349452,
+        "config": {
+          "x": 50000.0,
+          "fee": 0.003,
+          "window": 1,
+          "close_factor": 0.5,
+          "threshold": 0.8,
+          "shock": 0.5
+        }
+      },
+      "smaller_chunks": {
+        "n_liq_events": 5,
+        "p_end": 0.49163815016614903,
+        "amplification": 0.983276281403793,
+        "config": {
+          "x": 10000.0,
+          "fee": 0.003,
+          "window": 1,
+          "close_factor": 0.2,
+          "threshold": 0.8,
+          "shock": 0.5
+        }
+      },
+      "twap5": {
+        "n_liq_events": 5,
+        "p_end": 0.49163814651153354,
+        "amplification": 0.9832762740945621,
+        "config": {
+          "x": 10000.0,
+          "fee": 0.003,
+          "window": 5,
+          "close_factor": 0.5,
+          "threshold": 0.8,
+          "shock": 0.5
+        }
+      },
+      "safer_threshold": {
+        "n_liq_events": 5,
+        "p_end": 0.49163812359425285,
+        "amplification": 0.9832762282600016,
+        "config": {
+          "x": 10000.0,
+          "fee": 0.003,
+          "window": 1,
+          "close_factor": 0.5,
+          "threshold": 0.7,
+          "shock": 0.5
+        }
+      },
+      "higher_fee": {
+        "n_liq_events": 5,
+        "p_end": 0.4916768651754959,
+        "amplification": 0.9833537100499281,
+        "config": {
+          "x": 10000.0,
+          "fee": 0.01,
+          "window": 1,
+          "close_factor": 0.5,
+          "threshold": 0.8,
+          "shock": 0.5
+        }
+      }
+    },
+    "note": "Deeper pool cuts amplification here. Longer TWAP can cut or raise n_liq depending on the shock clock \u2014 compare with cascade.compare_oracles."
+  },
+  "concentrated": {
+    "in_range": true,
+    "value": 5857.86437626905,
+    "full_range_value": 19999.98,
+    "value_ratio": 0.2928935117069642,
+    "all_x": false,
+    "all_y": false
+  }
+}

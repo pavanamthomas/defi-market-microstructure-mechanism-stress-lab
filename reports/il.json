@@ -1,0 +1,15 @@
+{
+  "p0": 1.0,
+  "p1": 2.0,
+  "r": 2.0,
+  "x1": 70.71067811865476,
+  "y1": 141.4213562373095,
+  "v0": 200.0,
+  "v_lp": 282.842712474619,
+  "v_hold": 300.0,
+  "il": -0.057190958417936644,
+  "il_formula": -0.05719095841793653,
+  "absolute_gain": 82.84271247461902,
+  "underperformed_hold": true,
+  "licensed": "relative IL negative, absolute value in Y still up"
+}

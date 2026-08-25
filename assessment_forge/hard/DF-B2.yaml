@@ -1,0 +1,64 @@
+id: DF-B2
+repository: defi-market-microstructure-mechanism-stress-lab
+domain: Tokenomics & Decentralized Finance
+subdomain: LVR
+difficulty: Hard
+learning_objective: LVR is not IL.
+stem: |
+  Same fee-free CPMM idea. A 40-step external log-price path (seed 7, σ=0.08)
+  is arbed onto the pool each step. End values in Y: LP 106.27, rebalanced
+  50/50 109.07, static hold 128.24. IL vs hold is −17.1%. LVR proxy
+  (rebalanced − LP) is +2.80. Arb reset the spot to the external price each
+  step. Which is licensed?
+options:
+  A: "IL and LVR are the same gap, 17.1%."
+  B: "Arb improved price alignment and the LP still trailed the rebalancer. IL and LVR are different benchmarks."
+  C: "Because arb is 'good for the market,' the LP cannot trail anyone."
+  D: "Hold is the LVR benchmark."
+  E: "The +2.80 is a protocol fee."
+  F: "Seed 7 invented the gap; LVR is always zero at σ=0.08."
+  G: "This proves LVR on Ethereum mainnet."
+  H: "Rebalancing is illegal in the model, so 109.07 is unusable."
+  I: "HF<1 explains the 2.80."
+  J: "Spot equals average execution price on each arb, so LVR cannot exist."
+correct_option: B
+solution_summary: Three portfolios, two gaps. Arb can be efficiency-improving and still transfer vs the rebalancer.
+derivation: |
+  Hold is static. Rebalancer is 50/50 each step. LP is the CFMM after arb.
+  lvr_proxy = 109.07−106.27. il uses hold 128.24.
+assumptions:
+  - discrete educational LVR, not the continuous Milionis integral as a number
+  - fee 0
+distractor_rationales:
+  A: Different denominators.
+  C: Efficiency vs LP transfer.
+  D: Confuses IL with LVR.
+  E: fee=0.
+  F: σ=0 would kill both gaps; σ=0.08 does not.
+  G: Synthetic.
+  H: The rebalancer is a benchmark, not a pool constraint.
+  I: No lending in this module.
+  J: Each arb is finite; spot after ≠ path of average.
+misconception_tags:
+  A: IL_VS_LVR
+  C: MEV_VS_ARBITRAGE
+  D: IL_VS_LVR
+  E: WRONG_BENCHMARK
+  F: VIOLATED_ASSUMPTION
+  G: CORRELATION_VS_CAUSATION
+  H: WRONG_BENCHMARK
+  I: LIQUIDATION_VS_INSOLVENCY
+  J: MARGINAL_VS_AVERAGE
+difficulty_rationale: Two benchmarks plus an efficiency/transfer split. Advanced undergraduate.
+uniqueness_audit: If fees were large enough that LP beat the rebalancer, B's 'trailed' would fail; the stem's numbers pin the sign. A still false.
+references:
+  - Milionis, Moallemi, Roughgarden, Zhang, Automated Market Making and Loss-Versus-Rebalancing, 2022.
+  - Angeris and Chitra, CFMM price oracles.
+verification:
+  primary: reports/lvr.json
+  invariant: tests/test_il_lvr_lending.py::test_lvr_not_equal_il
+  independent: "three different terminal values in the JSON"
+revision_notes: initial
+option_flip_map:
+  current: B
+  if_fee_large_and_vol_tiny: LP may beat rebalancer; restem

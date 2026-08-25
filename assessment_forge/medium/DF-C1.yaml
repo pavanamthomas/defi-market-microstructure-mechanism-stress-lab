@@ -1,0 +1,59 @@
+id: DF-C1
+repository: defi-market-microstructure-mechanism-stress-lab
+domain: Tokenomics & Decentralized Finance
+subdomain: liquidation vs solvency
+difficulty: Medium
+learning_objective: HF<1 is not insolvency.
+stem: |
+  Collateral 120 X, debt 100 Y, liquidation threshold 0.8, price 1 Y per X.
+  Equity = 20. HF = (120×1×0.8)/100 = 0.96. Which is licensed?
+options:
+  A: "HF<1 means the account is insolvent."
+  B: "The account has positive mark-to-market equity and is protocol-liquidatable."
+  C: "Threshold 0.8 is a bug; it must be 1."
+  D: "Equity 20 means HF cannot be below 1."
+  E: "This position cannot be liquidated because X y = k."
+  F: "Insolvency and liquidatability coincide for every threshold in (0,1]."
+  G: "The 20 of equity is already a 5% liquidation penalty."
+  H: "TWAP=1 would flip the HF to 1.2."
+  I: "Kyle λ=0.96."
+  J: "Positive equity forbids a close factor."
+correct_option: B
+solution_summary: Protocol rule uses threshold < 1, so HF can breach while equity is positive.
+derivation: |
+  equity=120−100=20>0. HF=0.96<1. licensed true.
+assumptions:
+  - HF definition as written
+  - price 1
+distractor_rationales:
+  A: Conflates protocol and economic solvency.
+  C: Thresholds below 1 are standard LTV buffers, not bugs.
+  D: Arithmetic false.
+  E: No pool required for the definition.
+  F: Only if threshold=1 (and even then, equality at HF=1).
+  G: Penalty is a different object.
+  H: Spot is 1; TWAP not in the stem.
+  I: Category error.
+  J: Close factor is how liquidations run.
+misconception_tags:
+  A: LIQUIDATION_VS_INSOLVENCY
+  C: VIOLATED_ASSUMPTION
+  D: WRONG_DENOMINATOR
+  E: VIOLATED_ASSUMPTION
+  F: LIQUIDATION_VS_INSOLVENCY
+  G: WRONG_BENCHMARK
+  H: SPOT_VS_TWAP
+  I: WRONG_DENOMINATOR
+  J: VIOLATED_ASSUMPTION
+difficulty_rationale: One distinction. Intro undergraduate.
+uniqueness_audit: If threshold=1, B is false (HF=1.2). The stem fixes 0.8.
+references:
+  - Aave V3 technical paper, health factor definition (protocol documentation).
+verification:
+  primary: reports/solvent_liquidatable.json
+  invariant: tests/test_il_lvr_lending.py::test_solvent_and_liquidatable
+  independent: "120*0.8/100=0.96"
+revision_notes: initial
+option_flip_map:
+  current: B
+  if_threshold_is_1: liquidatable iff equity<0 (strict); restem

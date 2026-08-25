@@ -1,0 +1,83 @@
+{
+  "variants": {
+    "baseline": {
+      "n_liq_events": 5,
+      "p_end": 0.49163812359425285,
+      "amplification": 0.9832762282600016,
+      "config": {
+        "x": 10000.0,
+        "fee": 0.003,
+        "window": 1,
+        "close_factor": 0.5,
+        "threshold": 0.8,
+        "shock": 0.5
+      }
+    },
+    "deeper_pool": {
+      "n_liq_events": 5,
+      "p_end": 0.49831065051017376,
+      "amplification": 0.9966212818349452,
+      "config": {
+        "x": 50000.0,
+        "fee": 0.003,
+        "window": 1,
+        "close_factor": 0.5,
+        "threshold": 0.8,
+        "shock": 0.5
+      }
+    },
+    "smaller_chunks": {
+      "n_liq_events": 5,
+      "p_end": 0.49163815016614903,
+      "amplification": 0.983276281403793,
+      "config": {
+        "x": 10000.0,
+        "fee": 0.003,
+        "window": 1,
+        "close_factor": 0.2,
+        "threshold": 0.8,
+        "shock": 0.5
+      }
+    },
+    "twap5": {
+      "n_liq_events": 5,
+      "p_end": 0.49163814651153354,
+      "amplification": 0.9832762740945621,
+      "config": {
+        "x": 10000.0,
+        "fee": 0.003,
+        "window": 5,
+        "close_factor": 0.5,
+        "threshold": 0.8,
+        "shock": 0.5
+      }
+    },
+    "safer_threshold": {
+      "n_liq_events": 5,
+      "p_end": 0.49163812359425285,
+      "amplification": 0.9832762282600016,
+      "config": {
+        "x": 10000.0,
+        "fee": 0.003,
+        "window": 1,
+        "close_factor": 0.5,
+        "threshold": 0.7,
+        "shock": 0.5
+      }
+    },
+    "higher_fee": {
+      "n_liq_events": 5,
+      "p_end": 0.4916768651754959,
+      "amplification": 0.9833537100499281,
+      "config": {
+        "x": 10000.0,
+        "fee": 0.01,
+        "window": 1,
+        "close_factor": 0.5,
+        "threshold": 0.8,
+        "shock": 0.5
+      }
+    }
+  },
+  "note": "Deeper pool cuts amplification here. Longer TWAP can cut or raise n_liq depending on the shock clock \u2014 compare with cascade.compare_oracles."
+}

@@ -1,0 +1,64 @@
+id: DF-A1
+repository: defi-market-microstructure-mechanism-stress-lab
+domain: Tokenomics & Decentralized Finance
+subdomain: AMM execution
+difficulty: Medium
+learning_objective: Spot is a derivative, not a finite-trade price.
+stem: |
+  A fee-free constant-product pool has x=10,000, y=10,000. Spot p=y/x=1
+  (Y per X). A trader sells Δx=2,000 of X. The naive method values the sale
+  at the initial spot (Δy_naive=2,000). The invariant gives y_out = y − k/(x+Δx)
+  = 1,666.67. Which statement is licensed?
+options:
+  A: "The spot is wrong; the pool is mispriced."
+  B: "The spot is the marginal price. Applying it to a finite Δx overstates Y received."
+  C: "Average execution price equals spot for any Δx when fees are zero."
+  D: "k must have changed, so the invariant is broken."
+  E: "The trader should have received 2,000 Y because p=1."
+  F: "This is Uniswap v3 concentrated liquidity, so x y = k does not apply."
+  G: "Slippage is a fee by another name; set f=0 and it vanishes."
+  H: "Kyle λ equals 2,000 − 1,666.67."
+  I: "Because p_after is below 1, the spot was never 1."
+  J: "Rounding the two methods to 4 decimals on Δx=0.01 licenses the naive method for Δx=2,000."
+correct_option: B
+solution_summary: Marginal p=y/x. Finite sale receives y Δx/(x+Δx) < p Δx.
+derivation: |
+  k=1e8. y_out=10000 − 1e8/12000=1666.666…. Average=0.8333 < 1.
+  Rel error of naive=(2000−1666.67)/1666.67=0.20.
+assumptions:
+  - fee 0
+  - p is Y per X
+  - trader sells X
+distractor_rationales:
+  A: Spot is the correct derivative.
+  C: Only in the Δx→0 limit.
+  D: Fee-free k is preserved.
+  E: Restates the naive method.
+  F: This is full-range CPMM.
+  G: Curve impact remains at f=0.
+  H: Category error.
+  I: Spot was 1; it moved.
+  J: Local rounding is CORRECT_NUMBER_INVALID_REASONING.
+misconception_tags:
+  A: SPOT_VS_TWAP
+  C: MARGINAL_VS_AVERAGE
+  D: VIOLATED_ASSUMPTION
+  E: MARGINAL_VS_AVERAGE
+  F: VIOLATED_ASSUMPTION
+  G: WRONG_BENCHMARK
+  H: WRONG_DENOMINATOR
+  I: WRONG_TIMING
+  J: APPROXIMATION_OUTSIDE_RANGE
+difficulty_rationale: One mechanism. Intro undergraduate given the formula.
+uniqueness_audit: If the stem asked for Δx→0, C would be the limit statement and B still true. The finite 2000 size pins B as the keyed claim. If fee>0, k rises; D stays false.
+references:
+  - Angeris and Chitra, Improved Price Oracles, 2020, CFMM analysis.
+  - Uniswap v2 whitepaper, constant product.
+verification:
+  primary: reports/finite_trade.json large_rel_error = 0.20
+  invariant: tests/test_amm.py::test_buy_cannot_improve_on_spot_when_selling_x
+  independent: "y Δx/(x+Δx)=10000*2000/12000=1666.67"
+revision_notes: initial
+option_flip_map:
+  current: B
+  if_dx_to_zero: C becomes a licensed limit claim; restem rather than two keys

@@ -1,0 +1,10 @@
+{
+  "n_liquidated": 3,
+  "p_end": 0.5270928488407701,
+  "amplification": 0.9583506342559456,
+  "liquidated": [
+    "tight",
+    "mid",
+    "wide"
+  ]
+}

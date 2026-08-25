@@ -1,0 +1,64 @@
+id: DF-C2
+repository: defi-market-microstructure-mechanism-stress-lab
+domain: Tokenomics & Decentralized Finance
+subdomain: liquidation feedback
+difficulty: Expert
+learning_objective: Liquidation can move the price that governs the next HF.
+stem: |
+  A CPMM (x=y=10,000, f=0.003) holds three borrowers (tight/mid/wide). An
+  external shock arbs the pool to 0.55×. Liquidators seize X and sell it into
+  the same AMM. Under a spot oracle, three liquidations fire and p_end=0.527
+  < 0.55. A delayed oracle on a brief dip fires once and p_end=0.546. A
+  colleague says “always use the slower oracle; it is safer.” Which is licensed?
+options:
+  A: "Slower is uniformly safer for every shock process."
+  B: "On this brief dip the delayed oracle liquidated less because it was stale. That is the same latency that can be late on a persistent crash. Safety is shock-dependent."
+  C: "p_end<0.55 is impossible because arb already set the price."
+  D: "Three liquidations prove the borrowers were insolvent."
+  E: "The AMM cannot be the oracle and the liquidation venue at once in any model."
+  F: "TWAP always matches delayed here, so pick either."
+  G: "Amplification below 1 means the shock was reversed."
+  H: "This is a live MEV sandwich and should not be discussed."
+  I: "k accounting fails after a liquidation sell."
+  J: "Wide's HF cannot breach if tight's did."
+correct_option: B
+solution_summary: Extra dump after liquidations (0.527 vs 0.55). Delayed cut n_liq on the brief path by being stale, not by being 'better'.
+derivation: |
+  reports/oracles.json brief_dip: spot n=3 p=0.527; delayed n=1 p=0.546.
+  Persistent path is a different clock (compare_oracles).
+assumptions:
+  - liquidations sell X into the same pool
+  - toy sequencer, no chain
+distractor_rationales:
+  A: The slogan the experiment exists to kill.
+  C: Liquidation sells move the curve again.
+  D: Solvent-but-liquidatable exists in this lab.
+  E: That coupling is the object of study.
+  F: Numbers differ.
+  G: p_end/shock_to<1 is extra decline, not a reversal to p0.
+  H: Synthetic ordering; no live sandwich.
+  I: Each swap still obeys the implemented rule.
+  J: Different collateral ratios.
+misconception_tags:
+  A: SPOT_VS_TWAP
+  C: WRONG_TIMING
+  D: LIQUIDATION_VS_INSOLVENCY
+  E: VIOLATED_ASSUMPTION
+  F: SPOT_VS_TWAP
+  G: SIGN_REVERSAL
+  H: MEV_VS_ARBITRAGE
+  I: VIOLATED_ASSUMPTION
+  J: WRONG_INFORMATION_SET
+difficulty_rationale: Feedback plus oracle/shock interaction. Postgraduate.
+uniqueness_audit: If liquidations repaid without selling into the AMM, C-style 'price already set' could hold. The stem sells X into the pool.
+references:
+  - Aave liquidation mechanics (protocol docs).
+  - Angeris and Chitra on using CFMMs as oracles.
+verification:
+  primary: reports/oracles.json and reports/cascade_spot.json
+  invariant: tests/test_cascade.py::test_oracles_not_uniformly_ranked
+  independent: "selling X into xy=k lowers p"
+revision_notes: initial
+option_flip_map:
+  current: B
+  if_liquidation_does_not_hit_the_amm: feedback dies; restem

@@ -1,0 +1,60 @@
+id: DF-A2
+repository: defi-market-microstructure-mechanism-stress-lab
+domain: Tokenomics & Decentralized Finance
+subdomain: AMM execution
+difficulty: Expert
+learning_objective: Matching to 4 decimals on a tiny trade does not validate the method.
+stem: |
+  Same pool, fee 0. For Δx=0.01 the naive spot valuation and the invariant
+  output round to the same 4 decimal places. A student uses the naive method
+  on Δx=2,000 because “it matched on the tiny trade.” Should the solution pass?
+options:
+  A: "Yes; 4-decimal agreement is the lab’s validation standard."
+  B: "No. Local numerical agreement is not a method. The same rule is 20% wrong at Δx=2,000."
+  C: "Yes if the student also cites Uniswap."
+  D: "Pass it for Y-numeraire, fail it for X-numeraire."
+  E: "The tiny trade has no derivative, so both methods are undefined."
+  F: "Fail only because k changed."
+  G: "Pass, then switch the pool to v3."
+  H: "The 20% is a fee, so set f=0.20."
+  I: "Kyle batch auctions license the naive method."
+  J: "If TWAP is used as spot, the naive method becomes exact."
+correct_option: B
+solution_summary: Defect class CORRECT_NUMBER_INVALID_REASONING.
+derivation: |
+  Rel error ~ Δx/x for small Δx (here 0.01/10000=1e-6 before rounding).
+  At 2000/10000 the error is 20%.
+assumptions:
+  - fee 0, same pool
+distractor_rationales:
+  A: Tests encode the curve, not display rounding.
+  C: Citation is not a method.
+  D: Numeraire does not rescue the linearization.
+  E: The derivative exists.
+  F: k is constant.
+  G: Irrelevant.
+  H: Confuses impact with a fee.
+  I: Different model.
+  J: TWAP is another average, not the invariant output.
+misconception_tags:
+  A: APPROXIMATION_OUTSIDE_RANGE
+  C: VIOLATED_ASSUMPTION
+  D: WRONG_DENOMINATOR
+  E: MARGINAL_VS_AVERAGE
+  F: VIOLATED_ASSUMPTION
+  G: VIOLATED_ASSUMPTION
+  H: WRONG_BENCHMARK
+  I: WRONG_DENOMINATOR
+  J: SPOT_VS_TWAP
+difficulty_rationale: Method vs number. Postgraduate verification skill.
+uniqueness_audit: If the claimed method were the invariant itself, B would not apply. The method is naive spot × size.
+references:
+  - Angeris, Kao, Chiang, Noyes, Chitra, An analysis of Uniswap markets, 2019/2020.
+verification:
+  primary: reports/finite_trade.json
+  invariant: tests/test_amm.py::test_tiny_error_smaller_than_large
+  independent: "error scales with size along xy=k"
+revision_notes: initial
+option_flip_map:
+  current: B
+  if_method_is_closed_form_invariant: item dissolves

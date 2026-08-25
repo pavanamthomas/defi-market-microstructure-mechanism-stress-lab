@@ -1,0 +1,9 @@
+{
+  "price": 1.0,
+  "value": 120.0,
+  "equity": 20.0,
+  "health": 0.96,
+  "liquidatable": true,
+  "insolvent": false,
+  "licensed": true
+}

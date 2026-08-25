@@ -1,0 +1,46 @@
+# When does a stabilizing mechanism amplify the shock?
+
+A constant-product spot can be *right* as a derivative and *wrong* as a trade. A borrower can have positive equity and still be liquidatable. Liquidations that sell into the same AMM can push the price through the next health threshold.
+
+This is a synthetic mechanism lab. Not an investment product, not a protocol job, not a live-chain bot, and not a sandwich tutorial.
+
+On a fee-free pool x=y=10,000, selling Δx=2,000 of X at the initial spot of 1 overstates Y received by **20%**. The invariant pays 1,666.67, not 2,000. At Δx=0.01 the two methods can match to four decimals. That match is not a method.
+
+**Try to break it.** Change the oracle clock or the close factor and predict n_liquidated before running.
+
+| If you have | Open |
+| --- | --- |
+| 30 seconds | [FLAGSHIP_LIQUIDATION_FEEDBACK_CASE.md](FLAGSHIP_LIQUIDATION_FEEDBACK_CASE.md) |
+| the AMM derivative | `src/defxlab/amm.py` and [reports/finite_trade.json](reports/finite_trade.json) |
+| a challenge | [RECRUITER_GAUNTLET.md](RECRUITER_GAUNTLET.md) |
+
+Also: [tests/](tests/) · [assessment_forge/](assessment_forge/) · [docs/LOB_VS_AMM_LIQUIDITY_SUPPLY.md](docs/LOB_VS_AMM_LIQUIDITY_SUPPLY.md)
+
+---
+
+## Five cases that do not collapse
+
+1. **Correct spot, wrong finite trade.** Marginal p=y/x. Average on a sale is y/(x+Δx).
+2. **IL with a higher Y-value.** r=2: IL ≈ −5.72%, V_lp 283 > V0 200, still below the hold at 300.
+3. **Arb helps the quote and still trails a rebalancer.** LVR proxy +2.80 on seed-7; IL is a different gap (−17%).
+4. **Solvent and liquidatable.** Equity 20, HF 0.96, threshold 0.8.
+5. **Oracle “safety” is a shock-process ranking.** Delayed oracle: 1 liquidation on a brief dip vs 3 for spot, because it was stale — the same latency that is late on a crash.
+
+Liquidation-into-AMM: spot cascade p_end **0.527** after a **0.55** external arb. The extra decline is the feedback.
+
+## Reproduce
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
+pytest -q
+python -m defxlab cases
+python -m defxlab validate-assessment
+python scripts/challenge_twap.py
+```
+
+No RPC. No keys. Seed 7.
+
+## Limits
+
+A swap is this `Pool`, not Uniswap. v3 amounts are virtual-reserve algebra, not a production NFT. Liquidations are toy transfers. Ordering experiments are a sequencer diagram, not MEV extraction. The LOB comparison is a written analogy; this package does not import the execution-stress lab.

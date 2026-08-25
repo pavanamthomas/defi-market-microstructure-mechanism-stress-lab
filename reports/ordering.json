@@ -1,0 +1,46 @@
+{
+  "arb_then_liq": {
+    "order": [
+      "arb",
+      "liquidate"
+    ],
+    "p0": 1.0,
+    "p_end": 0.6197780906967449,
+    "hf_end": 0.4462402253016564,
+    "debt_end": 50.0,
+    "log": [
+      {
+        "step": "arb",
+        "spot": 0.7
+      },
+      {
+        "step": "liquidate",
+        "spot": 0.6197780906967449,
+        "seize": 75.0
+      }
+    ]
+  },
+  "liq_then_arb": {
+    "order": [
+      "liquidate",
+      "arb"
+    ],
+    "p0": 1.0,
+    "p_end": 0.7,
+    "hf_end": 0.7560000000000001,
+    "debt_end": 50.0,
+    "log": [
+      {
+        "step": "liquidate",
+        "spot": 0.9027256673117394,
+        "seize": 52.5
+      },
+      {
+        "step": "arb",
+        "spot": 0.7
+      }
+    ]
+  },
+  "end_price_differs": true,
+  "licensed_sentence": "Both orderings are valid in this toy sequencer. Intermediate liquidation size depends on whether arb moved the oracle-spot first. k accounting still holds per swap. This is not a sandwich on a live AMM."
+}

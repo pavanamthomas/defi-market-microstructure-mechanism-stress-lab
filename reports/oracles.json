@@ -1,0 +1,37 @@
+{
+  "brief_dip": {
+    "spot": {
+      "n_liquidated": 3,
+      "p_end": 0.5270928488407701,
+      "amplification": 0.9583506342559456
+    },
+    "twap": {
+      "n_liquidated": 3,
+      "p_end": 0.5320269939787511,
+      "amplification": 0.9673218072340928
+    },
+    "delayed": {
+      "n_liquidated": 1,
+      "p_end": 0.5457502422352094,
+      "amplification": 0.9922731677003807
+    }
+  },
+  "persistent": {
+    "spot": {
+      "n_liquidated": 3,
+      "p_end": 0.3810739450536031,
+      "amplification": 0.9526848626340076
+    },
+    "twap": {
+      "n_liquidated": 2,
+      "p_end": 0.3931781029879035,
+      "amplification": 0.9829452574697587
+    },
+    "delayed": {
+      "n_liquidated": 1,
+      "p_end": 0.3973625534752438,
+      "amplification": 0.9934063836881094
+    }
+  },
+  "licensed_sentence": "A longer TWAP can skip a brief dip and still liquidate later into a thinner book on a persistent crash. Safer against one shock process is not safer against the other."
+}
