@@ -1,5 +1,7 @@
 # Recruiter gauntlet
 
+Fifteen questions. Evidence is in the named files.
+
 | # | Challenge | Why hard | Evidence |
 | --- | --- | --- | --- |
 | 1 | When do marginal and average AMM prices coincide? | Limit Δx→0, not “when p=1”. | `amm.py`, DF-A1 |
@@ -14,3 +16,6 @@
 | 10 | Which MEV is stale state rather than information? | OEV labelling. | `ordering.py` |
 | 11 | What breaks in the LOB–AMM analogy? | LVR ≠ μ. | `docs/LOB_VS_AMM_LIQUIDITY_SUPPLY.md` |
 | 12 | Weakest flagship assumption? | Liquidators sell X into *this* pool. | WHAT_WOULD_FALSIFY |
+| 13 | Rank redesign levers when n_liq_events ties. | Counts vs p_end. | `reports/redesign.json` |
+| 14 | Does OLS recover a planted dump weight? | Cascade-twice is not that estimator. | `reports/mix.json` |
+| 15 | Three LVR numbers: which is the Milionis integral? | None. | `reports/lvr.json` |

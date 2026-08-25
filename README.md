@@ -15,7 +15,7 @@ On a fee-free pool x=y=10,000, selling Δx=2,000 of X at the initial spot of 1 o
 | a challenge | [RECRUITER_GAUNTLET.md](RECRUITER_GAUNTLET.md) |
 | a notebook | [notebooks/flagship_liquidation_feedback.ipynb](notebooks/flagship_liquidation_feedback.ipynb) |
 
-Also: [tests/](tests/) · [assessment_forge/](assessment_forge/) · [docs/LOB_VS_AMM_LIQUIDITY_SUPPLY.md](docs/LOB_VS_AMM_LIQUIDITY_SUPPLY.md)
+Also: [tests/](tests/) · [assessment_forge/](assessment_forge/) · [docs/LOB_VS_AMM_LIQUIDITY_SUPPLY.md](docs/LOB_VS_AMM_LIQUIDITY_SUPPLY.md) · [PRE_ANALYSIS_PREDICTIONS.md](PRE_ANALYSIS_PREDICTIONS.md) · [OBSERVATIONAL_EQUIVALENCE.md](OBSERVATIONAL_EQUIVALENCE.md) · [BASELINE_MODEL_FAILURES.md](BASELINE_MODEL_FAILURES.md) · [INTERVIEW_EVIDENCE.md](INTERVIEW_EVIDENCE.md) · [examples/](examples/)
 
 ---
 
@@ -38,6 +38,7 @@ pytest -q
 python -m defxlab cases
 python -m defxlab validate-assessment
 python scripts/challenge_twap.py
+python examples/finite_sale.py
 ```
 
 No RPC. No keys. Seed 7.

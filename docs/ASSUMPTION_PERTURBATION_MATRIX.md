@@ -12,3 +12,7 @@
 | range [0.5,2] | full range | value_ratio→1 | CL story | capital_efficiency | DF-F1 |
 | σ=0.08 f=0 | σ=0 | LVR→0 | path_lvr | — | DF-B2 |
 | Y numeraire | third asset crash | absolute gain may flip | IL story | — | DF-B1 |
+| planted w=0.4 | cascade twice | not the same estimator | mix.py | DF-G2 |
+| in-range Δx=50 | Δx=8000 | swap refused | band edge | DF-F2 |
+| rank n_liq | rank extra_dump | counts tie, p still moves | redesign_table | DF-H1 |
+| V0 freeze | Σ(σ²/8)V_t | two continuous numbers | path integral | DF-D2 |

@@ -1,0 +1,62 @@
+id: DF-C4
+repository: defi-market-microstructure-mechanism-stress-lab
+domain: Tokenomics & Decentralized Finance
+subdomain: liquidation feedback
+difficulty: Expert
+learning_objective: Stop selling seized X into this AMM and the extra dump is no longer identified.
+stem: |
+  Spot cascade: external arb to 0.55, then liquidations sell seized X into
+  the same pool, p_end≈0.527. A reviewer reruns with seize-and-hold (X is
+  not sold into this AMM) and p_end stays at the arb mark. They conclude
+  the original 0.527 was therefore a second external crash that we
+  mislabelled. Which is licensed?
+options:
+  A: "p_end=0.527 must have been a second external jump; the hold rerun proves it."
+  B: "The hold rerun is the falsifier of feedback. The extra decline was the endogenous sale into xy=k, not a second oracle print."
+  C: "k broke in the original run."
+  D: "HF<1 created a new price feed."
+  E: "This licenses a live sandwich."
+  F: "TWAP equals 0.527 always."
+  G: "Import mmxlab IS as the dump."
+  H: "4-decimal 0.5270 licenses treating it as 0.55."
+  I: "n_liq_events tying across redesign levers proves there was no dump."
+  J: "LVR proxy is 0.023."
+correct_option: B
+solution_summary: Counterfactual that shuts the sale shuts the identification of feedback. That is evidence for the mechanism, not against it.
+derivation: FLAGSHIP falsifier. sell_x(seize) lowers p. Hold leaves p at shock_to.
+assumptions:
+  - same pool
+  - toy liquidator
+  - no second venue
+distractor_rationales:
+  A: Confuses the falsifier with a second shock.
+  C: k holds per swap.
+  D: HF is a trigger.
+  E: Lab, not an exploit.
+  F: Spot path.
+  G: Do not import mmxlab.
+  H: Rounding slogan.
+  I: Counts can tie while p moves.
+  J: Wrong module.
+misconception_tags:
+  A: CORRELATION_VS_CAUSATION
+  C: VIOLATED_ASSUMPTION
+  D: WRONG_INFORMATION_SET
+  E: VIOLATED_ASSUMPTION
+  F: SPOT_VS_TWAP
+  G: CATEGORY_ERROR
+  H: APPROXIMATION_OUTSIDE_RANGE
+  I: WRONG_BENCHMARK
+  J: IL_VS_LVR
+difficulty_rationale: Second expert on the cascade flagship.
+uniqueness_audit: If the original run already sold on a different pool, B is unidentified. Stem is same-pool sale vs hold.
+references:
+  - FLAGSHIP_LIQUIDATION_FEEDBACK_CASE.md
+verification:
+  primary: reports/cascade_spot.json
+  invariant: tests/test_cascade.py::test_cascade_spot_liquidates
+  independent: "sell_x lowers p"
+revision_notes: second expert for cascade
+option_flip_map:
+  current: B
+  if_sale_on_other_pool: restem; feedback not identified
