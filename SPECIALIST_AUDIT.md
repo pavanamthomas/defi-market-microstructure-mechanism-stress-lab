@@ -1,7 +1,9 @@
 # Specialist audit
 
-Identified: finite vs spot on xy=k; IL vs hold vs V0; HF vs equity; extra dump when liq sells into the pool; ordering path-dependence.
+Identified: finite vs spot on xy=k; IL vs hold vs V0; HF vs equity; extra dump when liq sells into the pool; ordering path-dependence; planted mixing-weight OLS on designed instruments; in-range virtual-reserve swap (refused at the band edge); redesign ranked by p_end / extra_dump, not event count.
 
-Thinner: redesign event counts tied; TWAP was not uniformly worse on the persistent path (delayed was the brief-dip splitter); v3 is algebra not a factory; LVR is a discrete proxy.
+Still thinner than a production protocol: TWAP is not uniformly worse on the persistent path (delayed was the brief-dip splitter); v3 is one-band algebra, not a factory; LVR is a discrete proxy plus n·σ²/8·V0, not ∫(σ²/8)V_t dt; mix recovery is planted, not a mainnet mix.
 
 No live chain. No import of the LOB lab.
+
+Author: independent research implementation by Pavanam Thomas.

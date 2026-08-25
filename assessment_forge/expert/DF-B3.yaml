@@ -1,0 +1,63 @@
+repository: defi-market-microstructure-mechanism-stress-lab
+domain: Tokenomics & Decentralized Finance
+revision_notes: added in packaging pass
+id: DF-B3
+difficulty: Expert
+subdomain: impermanent loss
+learning_objective: IL(r)=IL(1/r) under the Y-numeraire hold benchmark.
+stem: 'Fee-free CPMM, p0=1. Compute IL at r=2 and at r=1/2 from IL=2√r/(1+r)−1. A student
+  says the down-move must have a different IL because the LP is left holding more of the crashing
+  asset. Which is licensed?
+
+  '
+options:
+  A: IL(2) is −5.72% and IL(1/2) is a different number because inventory is one-sided.
+  B: Under this hold benchmark, IL(2)=IL(1/2). Inventory composition changes; the relative
+    gap versus hold does not.
+  C: IL is undefined for r<1.
+  D: The symmetry proves the LP cannot be all-X or all-Y.
+  E: Switch numeraire to X and the same sentence is automatically true without restemming.
+  F: IL equals LVR at r=1/2 only.
+  G: HF<1 is the same statement as IL<0.
+  H: The formula already includes fees, so f=0.003 breaks the identity.
+  I: Kyle λβ=1/2 is the same identity.
+  J: Agreement of IL(2) and IL(1/2) to 4 decimals licenses the naive spot method.
+correct_option: B
+solution_summary: Algebraic identity for this IL definition. Inventory path is not the identity.
+derivation: IL(2)=2√2/3−1=IL(1/2)=2√(1/2)/(1.5)−1.
+assumptions:
+- fee 0
+- Y numeraire
+- static hold benchmark
+distractor_rationales:
+  A: Inventory changes; the IL number matches.
+  C: Defined for r>0.
+  D: Full-range CPMM is never one-sided at finite p.
+  E: Numeraire change needs a restem.
+  F: Different benchmark.
+  G: Different module.
+  H: Stem is fee-free; fees would restem.
+  I: Category error.
+  J: Unrelated rounding slogan.
+misconception_tags:
+  A: WRONG_INFORMATION_SET
+  C: VIOLATED_ASSUMPTION
+  D: VIOLATED_ASSUMPTION
+  E: WRONG_NUMERAIRE
+  F: IL_VS_LVR
+  G: LIQUIDATION_VS_INSOLVENCY
+  H: VIOLATED_ASSUMPTION
+  I: WRONG_DENOMINATOR
+  J: APPROXIMATION_OUTSIDE_RANGE
+difficulty_rationale: Identity vs inventory story. Expert because of numeraire trap.
+uniqueness_audit: If IL were defined vs V0, B dies. Stem is vs hold. If numeraire is X, restem
+  E rather than dual-key.
+references:
+- Angeris and Chitra, CFMM analysis, 2020.
+verification:
+  primary: tests/test_il_lvr_lending.py::test_il_symmetric_in_r
+  invariant: il_relative(r)==il_relative(1/r)
+  independent: 2*sqrt(2)/3-1
+option_flip_map:
+  current: B
+  if_il_vs_v0: restem; identity is vs hold

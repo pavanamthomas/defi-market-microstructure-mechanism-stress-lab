@@ -20,6 +20,17 @@
 
 **Why:** two borrowers × several rounds with small close factor still count events. Event count is the wrong ranking.
 
-**Correction:** read p_end / amplification, not n_liq_events, in the write-up. Do not retune the shock to make a prettier table.
+**Correction:** Rank p_end and extra_dump in `redesign_table()`. Do not retune the shock to make a prettier count table.
 
-**Remaining:** the table is a lever list, not an optimum.
+**Remaining:** the table is a lever list, not an optimum. Event counts may still tie.
+
+## 2026-08-25 — LVR is not the Milionis integral
+
+**Component:** `path_lvr_vs_il`
+
+**Symptom:** One seed-7 fee-free path, one number called LVR.
+
+**Correction:** Discrete proxy labelled as such; add n·σ²/8·V0; freeze `(σ, f)` in `PRE_SPECIFIED_LVR_GRID`.
+
+**Remaining:** path integral along V_t is still open (`ISSUES.md`).
+

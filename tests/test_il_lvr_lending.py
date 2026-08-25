@@ -1,6 +1,7 @@
 from defxlab.lending import Position, solvent_but_liquidatable
 from defxlab.lvr import path_lvr_vs_il
 from defxlab.concentrated import amounts, capital_efficiency, in_range
+from defxlab.il import il_symmetric
 
 
 def test_solvent_and_liquidatable() -> None:
@@ -31,3 +32,8 @@ def test_cl_exits_range() -> None:
     c = capital_efficiency(100.0, 1.0, 0.5, 2.0)
     assert c["in_range"]
     assert c["value_ratio"] < 1.0
+
+
+def test_il_symmetric_in_r() -> None:
+    assert il_symmetric(2.0)
+    assert il_symmetric(0.5)

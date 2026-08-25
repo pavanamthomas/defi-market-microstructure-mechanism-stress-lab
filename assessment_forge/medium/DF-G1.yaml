@@ -1,0 +1,63 @@
+repository: defi-market-microstructure-mechanism-stress-lab
+domain: Tokenomics & Decentralized Finance
+revision_notes: added in packaging pass
+id: DF-G1
+difficulty: Medium
+subdomain: mixing weight
+learning_objective: Planted OLS recovers w on synthetic instruments.
+stem: 'After constructing ε_mech (log-move from selling seized X) and ε_ext (a planted extra
+  jump), the lab sets Δlog p = w ε_mech + (1−w) ε_ext with w=0.4, n=80, seed 7, and OLS-recovers
+  coefficients on (ε_mech, ε_ext). Which is licensed?
+
+  '
+options:
+  A: The recovered weights are a mainnet dump-share.
+  B: On these planted instruments OLS recovers w. That is a Monte Carlo check of the algebra,
+    not an estimator on a mix we did not write.
+  C: Calling run_cascade twice and subtracting is the same estimator.
+  D: w must be 1/2 because the pool is 50/50.
+  E: If hat_w is within 0.08, the method is licensed on any cascade.
+  F: ε_mech is Kyle λ.
+  G: HF is the mixing weight.
+  H: The intercept is LVR.
+  I: 4-decimal agreement of hat_w and 0.4 licenses live-chain use.
+  J: You should search w after seeing hat_w.
+correct_option: B
+solution_summary: Recovery on planted design. Not a mainnet mix. Not cascade-twice.
+derivation: Y = X β, X=[ε_mech, ε_ext], β=[w,1−w]. test recovered.
+assumptions:
+- synthetic instruments
+- not collinear by construction
+- no intercept needed
+distractor_rationales:
+  A: 'DATA_POLICY: synthetic.'
+  C: Explicitly rejected in mix.py docstring.
+  D: 50/50 pool is not w.
+  E: Transport slogan.
+  F: Category error.
+  G: Wrong module.
+  H: No intercept in the design.
+  I: Rounding slogan.
+  J: w is planted, not searched.
+misconception_tags:
+  A: VIOLATED_ASSUMPTION
+  C: WRONG_ESTIMATOR
+  D: WRONG_DENOMINATOR
+  E: APPROXIMATION_OUTSIDE_RANGE
+  F: CATEGORY_ERROR
+  G: LIQUIDATION_VS_INSOLVENCY
+  H: IL_VS_LVR
+  I: APPROXIMATION_OUTSIDE_RANGE
+  J: SELECTION_ON_SIGN
+difficulty_rationale: What an MC recovery licenses.
+uniqueness_audit: If instruments came from a combined DGP not used in X, B's 'planted' clause
+  is the point of DF-G2.
+references:
+- Standard OLS identification on a designed mix (lab construction).
+verification:
+  primary: tests/test_mix_lvr_cl.py::test_mix_recovers_planted_weight
+  invariant: hat_w within 0.08 of 0.4
+  independent: Y=w*em+(1-w)*ex by construction
+option_flip_map:
+  current: B
+  if_mainnet_file: restem; do not key A

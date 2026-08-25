@@ -1,0 +1,63 @@
+repository: defi-market-microstructure-mechanism-stress-lab
+domain: Tokenomics & Decentralized Finance
+revision_notes: added in packaging pass
+id: DF-I1
+difficulty: Expert
+subdomain: liquidation feedback
+learning_objective: Extra dump is seized X sold into xy=k, not a second external shock.
+stem: 'Spot cascade: external arb to 0.55, then liquidations that sell seized X into the same
+  pool, p_end≈0.527. A write-up calls 0.527 a second oracle print of a further external crash.
+  Which is licensed?
+
+  '
+options:
+  A: p_end below the arb mark must be a second external jump.
+  B: 'The extra decline is mechanical: seize X, sell into xy=k. Stop that sale and the identification
+    of feedback dies.'
+  C: 0.527 is TWAP.
+  D: The gap 0.55−0.527 is IL.
+  E: HF<1 created a new external price feed.
+  F: This is instructions to sandwich a live pool.
+  G: The extra dump is Kyle λ times 0.55.
+  H: Delayed oracle proves there was no dump because brief-dip n_liq can be 1.
+  I: 4-decimal p_end licenses treating it as the external price.
+  J: k broke, so the dump is an accounting error.
+correct_option: B
+solution_summary: Feedback is the endogenous sale. Falsify by not selling into this AMM.
+derivation: shock_to=0.55; sell_x(seize) lowers spot. FLAGSHIP.
+assumptions:
+- same pool
+- toy liquidator
+- fee 0.003
+distractor_rationales:
+  A: Confuses mechanism with a second shock.
+  C: Spot oracle path.
+  D: Wrong benchmark.
+  E: HF is a trigger, not a feed.
+  F: Lab, not an exploit guide.
+  G: Category error.
+  H: Different shock clock; does not rewrite the spot path.
+  I: Rounding slogan.
+  J: k holds per swap; fee may raise k.
+misconception_tags:
+  A: CORRELATION_VS_CAUSATION
+  C: SPOT_VS_TWAP
+  D: IL_VS_LVR
+  E: WRONG_INFORMATION_SET
+  F: VIOLATED_ASSUMPTION
+  G: CATEGORY_ERROR
+  H: WRONG_TIMING
+  I: APPROXIMATION_OUTSIDE_RANGE
+  J: VIOLATED_ASSUMPTION
+difficulty_rationale: Endogenous vs exogenous price. Expert.
+uniqueness_audit: If seized X were sold on a different venue, B's falsifier is the restem,
+  not a new key for A.
+references:
+- FLAGSHIP_LIQUIDATION_FEEDBACK_CASE.md
+verification:
+  primary: reports/cascade_spot.json p_end vs shock
+  invariant: tests/test_cascade.py::test_cascade_spot_liquidates
+  independent: sell_x lowers p at f>=0
+option_flip_map:
+  current: B
+  if_sale_on_other_pool: restem; feedback not identified

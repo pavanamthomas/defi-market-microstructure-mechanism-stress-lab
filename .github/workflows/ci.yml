@@ -13,3 +13,4 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: pytest -q
       - run: python -m defxlab validate-assessment
+      - run: python -m defxlab cases

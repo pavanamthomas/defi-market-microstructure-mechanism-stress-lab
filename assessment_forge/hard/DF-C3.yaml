@@ -1,0 +1,63 @@
+repository: defi-market-microstructure-mechanism-stress-lab
+domain: Tokenomics & Decentralized Finance
+revision_notes: added in packaging pass
+id: DF-C3
+difficulty: Hard
+subdomain: liquidation vs solvency
+learning_objective: Threshold 1 almost ties HF<1 with equity<0; threshold 0.8 splits them.
+stem: 'Same position: collateral 120 X, debt 100 Y, p=1. At threshold 0.8, equity=20 and HF=0.96,
+  so solvent-and-liquidatable. Set threshold=1. Which is licensed?
+
+  '
+options:
+  A: Threshold 1 makes the account insolvent at p=1 even though equity is 20.
+  B: At threshold 1, HF=value/debt=1.20>1, so the account is not liquidatable at p=1. The
+    solvent-and-liquidatable split in this lab needs threshold<1.
+  C: HF and equity are the same object at every threshold.
+  D: Threshold 1 is required by xy=k.
+  E: At threshold 1 the account is liquidatable because 20<100.
+  F: This is Uniswap v3 range exit.
+  G: LVR proxy becomes 0.20.
+  H: Delayed oracle forces threshold 1.
+  I: PIN equals 1−threshold.
+  J: Matching HF to 4 decimals with equity licenses treating them as identical at 0.8.
+correct_option: B
+solution_summary: threshold=1 ⇒ HF=value/debt. At p=1, HF=1.2, equity>0, not liquidatable.
+  Split needs threshold<1.
+derivation: HF=(120*1*1)/100=1.2. liquidatable iff HF<1. equity=20.
+assumptions:
+- one collateral X
+- debt Y
+- no bad-debt haircut
+distractor_rationales:
+  A: Equity is still 20.
+  C: They coincide only in a knife-edge convention.
+  D: Invariant is unrelated.
+  E: Compares equity to debt, not HF.
+  F: Wrong module.
+  G: Wrong module.
+  H: Oracle is not the threshold.
+  I: Category error.
+  J: CORRECT_NUMBER_INVALID_REASONING.
+misconception_tags:
+  A: LIQUIDATION_VS_INSOLVENCY
+  C: LIQUIDATION_VS_INSOLVENCY
+  D: VIOLATED_ASSUMPTION
+  E: WRONG_DENOMINATOR
+  F: VIOLATED_ASSUMPTION
+  G: IL_VS_LVR
+  H: SPOT_VS_TWAP
+  I: WRONG_DENOMINATOR
+  J: APPROXIMATION_OUTSIDE_RANGE
+difficulty_rationale: Convention split. Intermediate.
+uniqueness_audit: If p fell to 80/120, threshold 1 would liquidate with equity 0. Stem is
+  p=1. Restem rather than dual-key A.
+references:
+- Typical overcollateralised lending HF definition (Aave-style threshold).
+verification:
+  primary: tests/test_il_lvr_lending.py::test_threshold_one_ties_equity_and_hf
+  invariant: HF=value*threshold/debt
+  independent: 120*1/100=1.2
+option_flip_map:
+  current: B
+  if_p_below_1: restem DF-C1 rather than two keys

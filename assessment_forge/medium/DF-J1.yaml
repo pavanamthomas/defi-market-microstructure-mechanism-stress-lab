@@ -1,0 +1,64 @@
+repository: defi-market-microstructure-mechanism-stress-lab
+domain: Tokenomics & Decentralized Finance
+revision_notes: added in packaging pass
+id: DF-J1
+difficulty: Medium
+subdomain: transaction ordering
+learning_objective: Valid orderings can change p without breaking per-swap k.
+stem: 'Fee-free pool. Sequence A arbs then liquidates; sequence B liquidates then arbs to
+  the same external price. End spots differ. A student discards B as ''an invalid block''
+  because k over the whole block is not unique. Which is licensed?
+
+  '
+options:
+  A: Only one ordering can be valid because k is a block-level invariant.
+  B: Both are valid in this sequencer. k is per swap. Intermediate liquidation uses a different
+    p, so the path of p is not an invariant of order.
+  C: Differing end spots mean one sequence broke xy=k.
+  D: This is a live MEV extraction recipe.
+  E: End spots must match because TWAP is path-independent.
+  F: The gap is IL.
+  G: HF is conserved along both sequences.
+  H: Pro-rata matching from the other lab decides the order.
+  I: 4-decimal equality of k after sequence A licenses B having the same p_end.
+  J: Always liquidate first so p cannot move.
+correct_option: B
+solution_summary: Per-swap k vs path-dependent liquidation size. DF-D1 sibling at medium with
+  explicit invalid-block trap.
+derivation: ordering_gap() end_price_differs True. Each sell_x conserves k at f=0.
+assumptions:
+- fee 0
+- toy sequencer
+- not an exploit tutorial
+distractor_rationales:
+  A: k is not a block-level uniqueness theorem.
+  C: Path differs; local k holds.
+  D: Diagram, not extraction.
+  E: TWAP is not used here.
+  F: Wrong benchmark.
+  G: HF uses p; p moves.
+  H: Do not import mmxlab.
+  I: Rounding slogan.
+  J: B still arbs after.
+misconception_tags:
+  A: VIOLATED_ASSUMPTION
+  C: VIOLATED_ASSUMPTION
+  D: VIOLATED_ASSUMPTION
+  E: SPOT_VS_TWAP
+  F: IL_VS_LVR
+  G: LIQUIDATION_VS_INSOLVENCY
+  H: CATEGORY_ERROR
+  I: APPROXIMATION_OUTSIDE_RANGE
+  J: WRONG_TIMING
+difficulty_rationale: Medium companion to DF-D1, keyed on invalid-block language.
+uniqueness_audit: DF-D1 already keys path-dependence at Hard. This stem’s distinctive distractor
+  is 'invalid block because block-level k'.
+references:
+- ordering.py toy sequencer (lab).
+verification:
+  primary: tests/test_cascade.py::test_ordering_changes_end_price
+  invariant: k preserved fee-free per swap
+  independent: two sequences, one p_ext
+option_flip_map:
+  current: B
+  if_protocol_forbids_B: restem; then A could be a rule, not this lab

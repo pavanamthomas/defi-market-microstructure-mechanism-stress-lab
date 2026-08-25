@@ -24,6 +24,7 @@ def _run(*, x: float, fee: float, window: int, close_factor: float, threshold: f
         w.mark("warmup")
     shock_price(pool, pool.spot * shock)
     w.mark("shock")
+    p_after_shock = pool.spot
     n = 0
     for _ in range(5):
         p = o.twap() if window > 1 else o.spot()
@@ -43,7 +44,14 @@ def _run(*, x: float, fee: float, window: int, close_factor: float, threshold: f
             break
         if not moved:
             break
-    return {"n_liq_events": n, "p_end": pool.spot, "amplification": pool.spot / (w.history[6]["spot"] if len(w.history) > 6 else pool.spot)}
+    extra_dump = p_after_shock - pool.spot
+    return {
+        "n_liq_events": n,
+        "p_end": pool.spot,
+        "p_after_shock": p_after_shock,
+        "extra_dump": extra_dump,
+        "amplification": pool.spot / p_after_shock if p_after_shock else float("nan"),
+    }
 
 
 def redesign_table() -> dict:
@@ -59,8 +67,28 @@ def redesign_table() -> dict:
     out = {}
     for name, delta in variants.items():
         cfg = {**base, **delta}
-        out[name] = {**_run(**cfg), "config": cfg}
+        rec = _run(**cfg)
+        rec["config"] = cfg
+        out[name] = rec
+    n_vals = [v["n_liq_events"] for v in out.values()]
+    ranked_p = sorted(out.items(), key=lambda kv: kv[1]["p_end"])
+    ranked_dump = sorted(out.items(), key=lambda kv: kv[1]["extra_dump"], reverse=True)
     return {
         "variants": out,
-        "note": "Deeper pool cuts amplification here. Longer TWAP can cut or raise n_liq depending on the shock clock — compare with cascade.compare_oracles.",
+        "n_liq_events_values": n_vals,
+        "n_liq_events_all_equal": len(set(n_vals)) == 1,
+        "ranked_by_p_end_ascending": [
+            {"name": k, "p_end": v["p_end"], "extra_dump": v["extra_dump"], "n_liq_events": v["n_liq_events"]}
+            for k, v in ranked_p
+        ],
+        "ranked_by_extra_dump_descending": [
+            {"name": k, "p_end": v["p_end"], "extra_dump": v["extra_dump"], "n_liq_events": v["n_liq_events"]}
+            for k, v in ranked_dump
+        ],
+        "ranking_rule": (
+            "Do not rank on n_liq_events. They can tie while p still moves. "
+            "Rank p_end (lower = more price damage) and extra_dump = "
+            "p_after_shock − p_end. Do not retune the shock to un-tie counts."
+        ),
+        "note": "Deeper pool cuts extra dump here. Longer TWAP is a shock-clock ranking — compare with cascade.compare_oracles.",
     }

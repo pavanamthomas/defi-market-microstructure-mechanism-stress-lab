@@ -3,9 +3,12 @@ title: defi-market-microstructure-mechanism-stress-lab
 message: Cite MODEL_ASSUMPTIONS.md and the JSON actually used.
 type: software
 authors:
-  - name: Independent research implementation
+  - family-names: Thomas
+    given-names: Pavanam
+    email: thomaspavanam@gmail.com
 license: MIT
 abstract: >
   Synthetic AMM, IL/LVR, oracle, and liquidation-feedback laboratory.
   Spot is not a finite-trade price. HF<1 is not insolvency. This package
-  does not import the execution-stress lab.
+  does not import the execution-stress lab. Independent research
+  implementation by Pavanam Thomas.

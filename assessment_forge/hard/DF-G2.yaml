@@ -1,0 +1,61 @@
+repository: defi-market-microstructure-mechanism-stress-lab
+domain: Tokenomics & Decentralized Finance
+revision_notes: added in packaging pass
+id: DF-G2
+difficulty: Hard
+subdomain: mixing weight
+learning_objective: Two cascade runs are not a mixing-weight estimator.
+stem: 'A colleague runs the spot cascade, then reruns with liquidations disabled, and calls
+  (p_end_liq − p_end_noliq) / (p_shock − p0) the mechanical weight w. Which is licensed?
+
+  '
+options:
+  A: That ratio is the same object as estimate_weight’s OLS on planted (ε_mech, ε_ext).
+  B: It is a two-run path comparison. It does not separately observe ε_mech and ε_ext inside
+    one mix, so it is not the planted OLS estimator.
+  C: The ratio equals HF.
+  D: Disable liquidations and k must break.
+  E: The ratio is PIN.
+  F: Because both runs use seed 7, the ratio is identified on mainnet.
+  G: This is the correct method once n_liq_events ties.
+  H: Import mmxlab four_paths and average.
+  I: 4-decimal agreement of the ratio with 0.4 licenses OLS.
+  J: Always 1 because extra dump exists.
+correct_option: B
+solution_summary: Counterfactual pair ≠ designed instruments. mix.py says so.
+derivation: One path with two additive log-moves vs two complete worlds.
+assumptions:
+- toy cascade
+- synthetic
+distractor_rationales:
+  A: Different statistical object.
+  C: Wrong module.
+  D: k still holds per swap.
+  E: Category error.
+  F: Seed does not create public data.
+  G: Redesign ranking is p_end.
+  H: Do not import mmxlab.
+  I: Rounding slogan.
+  J: Existence of dump is not w=1.
+misconception_tags:
+  A: WRONG_ESTIMATOR
+  C: LIQUIDATION_VS_INSOLVENCY
+  D: VIOLATED_ASSUMPTION
+  E: CATEGORY_ERROR
+  F: VIOLATED_ASSUMPTION
+  G: WRONG_BENCHMARK
+  H: CATEGORY_ERROR
+  I: APPROXIMATION_OUTSIDE_RANGE
+  J: WRONG_DENOMINATOR
+difficulty_rationale: Estimator identity. Hard.
+uniqueness_audit: If the colleague used the planted instruments, DF-G1 keys. Stem is two cascade
+  worlds.
+references:
+- 'Lab mix.py docstring: calling the cascade twice is not this estimator.'
+verification:
+  primary: src/defxlab/mix.py module docstring
+  invariant: tests/test_mix_lvr_cl.py::test_mix_recovers_planted_weight
+  independent: two worlds vs one designed mix
+option_flip_map:
+  current: B
+  if_same_instruments: that would be DF-G1; restem

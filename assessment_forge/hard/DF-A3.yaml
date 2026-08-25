@@ -1,0 +1,65 @@
+repository: defi-market-microstructure-mechanism-stress-lab
+domain: Tokenomics & Decentralized Finance
+revision_notes: added in packaging pass
+id: DF-A3
+difficulty: Hard
+subdomain: AMM execution
+learning_objective: Fee-on-input raises k; fee-free swap conserves k.
+stem: 'Two otherwise identical CPMMs start at x=y=100. Pool F has fee 0.003 on input; pool
+  Z has fee 0. A trader sells Δx=5 of X into each. After the swap, k_F > k_Z = k_start. Which
+  is licensed?
+
+  '
+options:
+  A: k must fall when the trader takes Y out.
+  B: Fee-free conserves xy. v2-style fee credits the full input but the product step uses
+    (1−f)dx, so k rises.
+  C: Both pools must conserve k because spot is a derivative.
+  D: k_F rose because the fee is charged on output, Uniswap v3 style.
+  E: The fee is slippage; set f=0 and k_F still rises.
+  F: This proves the invariant is broken and the pool is unsafe.
+  G: k_F − k_Z equals the LVR proxy.
+  H: HF<1 caused k to rise.
+  I: Rounding to 4 decimals on Δx=0.01 licenses ignoring the fee in k.
+  J: Kyle λ is the fee.
+correct_option: B
+solution_summary: 'Fee-on-input: dx credited, invariant step (1−f)dx, k grows. Fee-free k
+  fixed.'
+derivation: 'Z: x''=105, y''=100*100/105, k''=10000. F: dx_eff=5*0.997, y'' from that, x''=105,
+  k''>10000.'
+assumptions:
+- v2-style fee-on-input
+- synthetic Pool
+- not production Uniswap
+distractor_rationales:
+  A: Y out with X in can keep k at f=0.
+  C: Spot being a derivative does not conserve k at f>0.
+  D: This lab credits fee on input.
+  E: Slippage remains at f=0; k does not then rise.
+  F: k growth is the fee accounting, not a break.
+  G: Category error.
+  H: No lending in this stem.
+  I: CORRECT_NUMBER_INVALID_REASONING.
+  J: Category error.
+misconception_tags:
+  A: WRONG_DENOMINATOR
+  C: VIOLATED_ASSUMPTION
+  D: VIOLATED_ASSUMPTION
+  E: MARGINAL_VS_AVERAGE
+  F: VIOLATED_ASSUMPTION
+  G: IL_VS_LVR
+  H: LIQUIDATION_VS_INSOLVENCY
+  I: APPROXIMATION_OUTSIDE_RANGE
+  J: WRONG_DENOMINATOR
+difficulty_rationale: Fee accounting vs invariant. Advanced undergraduate.
+uniqueness_audit: If the stem used fee-on-output, D would need a restem, not a second key.
+  Stem pins v2-style input.
+references:
+- Uniswap v2 whitepaper, fee-on-input accounting.
+verification:
+  primary: tests/test_amm.py::test_k_rises_with_fee
+  invariant: tests/test_amm.py::test_k_preserved_fee_free
+  independent: dx_eff=(1-f)dx, x credited in full
+option_flip_map:
+  current: B
+  if_fee_on_output: restem; do not dual-key D

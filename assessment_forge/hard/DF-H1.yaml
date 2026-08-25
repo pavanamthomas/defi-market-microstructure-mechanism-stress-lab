@@ -1,0 +1,63 @@
+repository: defi-market-microstructure-mechanism-stress-lab
+domain: Tokenomics & Decentralized Finance
+revision_notes: added in packaging pass
+id: DF-H1
+difficulty: Hard
+subdomain: redesign ranking
+learning_objective: Rank p_end and extra dump; do not rank tied event counts.
+stem: 'redesign_table() shocks the same borrowers. On this calibration every variant can report
+  the same n_liq_events while p_end and extra_dump = p_after_shock − p_end still move. A student
+  ranks levers by event count and calls deeper pool ''no improvement''. Which is licensed?
+
+  '
+options:
+  A: Equal n_liq_events means equal damage; discard p_end.
+  B: Event count can tie. Rank p_end (lower = more price damage) and extra_dump. Do not retune
+    the shock to un-tie counts.
+  C: Add a larger shock until counts split, then publish that table.
+  D: Rank by IL.
+  E: Deeper pool cannot change p_end if counts tie.
+  F: n_liq_events is TWAP.
+  G: Import the other lab’s IS ranking.
+  H: Tied counts license the naive spot method.
+  I: extra_dump is insolvency.
+  J: Always rank by fee APR.
+correct_option: B
+solution_summary: Counts can tie; price path still ranks. Do not search the shock.
+derivation: deeper_pool extra_dump < baseline extra_dump on this shock; counts may match.
+assumptions:
+- same shock 0.5
+- two borrowers
+- close-factor events
+distractor_rationales:
+  A: The failure this item exists to catch.
+  C: Selection on the ranking.
+  D: Wrong benchmark.
+  E: False; tests check extra_dump split.
+  F: Category error.
+  G: Do not import mmxlab.
+  H: Rounding/method slogan.
+  I: Dump is a price move.
+  J: Not a fee study.
+misconception_tags:
+  A: WRONG_BENCHMARK
+  C: SELECTION_ON_SIGN
+  D: IL_VS_LVR
+  E: WRONG_INFORMATION_SET
+  F: SPOT_VS_TWAP
+  G: CATEGORY_ERROR
+  H: APPROXIMATION_OUTSIDE_RANGE
+  I: LIQUIDATION_VS_INSOLVENCY
+  J: WRONG_DENOMINATOR
+difficulty_rationale: Metric choice. Hard because the table looks empty on counts.
+uniqueness_audit: If counts already split, A is still false but less tempting. Stem states
+  the tie.
+references:
+- 'Flagship write-up: rank p_end / extra dump, not event counts.'
+verification:
+  primary: tests/test_mix_lvr_cl.py::test_redesign_ranks_price_not_event_count
+  invariant: ranked_by_p_end_ascending is sorted
+  independent: extra_dump = p_after_shock - p_end
+option_flip_map:
+  current: B
+  if_shock_retuned_to_split: that is option C; reject

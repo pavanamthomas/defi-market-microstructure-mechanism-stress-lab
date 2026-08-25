@@ -66,8 +66,175 @@
     "hold_end": 128.23543284011387,
     "il": -0.17125832558936038,
     "lvr_proxy": 2.7989071544502906,
+    "lvr_proxy_label": "discrete: 50/50 rebalancer minus LP, not a path integral",
+    "continuous_lvr_v0_approx": 6.4,
     "fee": 0.0,
-    "lp_trails_rebalancer": true
+    "sigma": 0.08,
+    "n": 40,
+    "k_grew": false,
+    "lp_trails_rebalancer": true,
+    "lp_beats_rebalancer": false
+  },
+  "lvr_grid": {
+    "pre_specified": [
+      {
+        "sigma": 0.04,
+        "fee": 0.0
+      },
+      {
+        "sigma": 0.04,
+        "fee": 0.003
+      },
+      {
+        "sigma": 0.08,
+        "fee": 0.0
+      },
+      {
+        "sigma": 0.08,
+        "fee": 0.003
+      },
+      {
+        "sigma": 0.08,
+        "fee": 0.01
+      },
+      {
+        "sigma": 0.12,
+        "fee": 0.003
+      },
+      {
+        "sigma": 0.12,
+        "fee": 0.01
+      },
+      {
+        "sigma": 0.2,
+        "fee": 0.003
+      },
+      {
+        "sigma": 0.2,
+        "fee": 0.01
+      }
+    ],
+    "n": 40,
+    "seed": 7,
+    "rows": [
+      {
+        "sigma": 0.04,
+        "fee": 0.0,
+        "lvr_proxy": 0.9510918903823153,
+        "continuous_lvr_v0_approx": 1.6,
+        "discrete_minus_continuous": -0.6489081096176847,
+        "il": -0.04797488366234459,
+        "lp_end": 145.79029277060192,
+        "rebalanced_end": 146.74138466098424,
+        "lp_beats_rebalancer": false,
+        "k_grew": false
+      },
+      {
+        "sigma": 0.04,
+        "fee": 0.003,
+        "lvr_proxy": 0.8308937592065035,
+        "continuous_lvr_v0_approx": 1.6,
+        "discrete_minus_continuous": -0.7691062407934965,
+        "il": -0.04797488366234459,
+        "lp_end": 145.91049090177773,
+        "rebalanced_end": 146.74138466098424,
+        "lp_beats_rebalancer": false,
+        "k_grew": true
+      },
+      {
+        "sigma": 0.08,
+        "fee": 0.0,
+        "lvr_proxy": 2.7989071544502906,
+        "continuous_lvr_v0_approx": 6.4,
+        "discrete_minus_continuous": -3.6010928455497098,
+        "il": -0.17125832558936038,
+        "lp_end": 106.2740473306891,
+        "rebalanced_end": 109.07295448513939,
+        "lp_beats_rebalancer": false,
+        "k_grew": false
+      },
+      {
+        "sigma": 0.08,
+        "fee": 0.003,
+        "lvr_proxy": 2.6239015008233793,
+        "continuous_lvr_v0_approx": 6.4,
+        "discrete_minus_continuous": -3.776098499176621,
+        "il": -0.17125832558936038,
+        "lp_end": 106.44905298431601,
+        "rebalanced_end": 109.07295448513939,
+        "lp_beats_rebalancer": false,
+        "k_grew": true
+      },
+      {
+        "sigma": 0.08,
+        "fee": 0.01,
+        "lvr_proxy": 2.212363713358215,
+        "continuous_lvr_v0_approx": 6.4,
+        "discrete_minus_continuous": -4.187636286641785,
+        "il": -0.17125832558936038,
+        "lp_end": 106.86059077178118,
+        "rebalanced_end": 109.07295448513939,
+        "lp_beats_rebalancer": false,
+        "k_grew": true
+      },
+      {
+        "sigma": 0.12,
+        "fee": 0.003,
+        "lvr_proxy": 4.470878861062772,
+        "continuous_lvr_v0_approx": 14.399999999999999,
+        "discrete_minus_continuous": -9.929121138937226,
+        "il": -0.32638012319131426,
+        "lp_end": 77.65971929670022,
+        "rebalanced_end": 82.13059815776299,
+        "lp_beats_rebalancer": false,
+        "k_grew": true
+      },
+      {
+        "sigma": 0.12,
+        "fee": 0.01,
+        "lvr_proxy": 4.020881032689658,
+        "continuous_lvr_v0_approx": 14.399999999999999,
+        "discrete_minus_continuous": -10.37911896731034,
+        "il": -0.32638012319131426,
+        "lp_end": 78.10971712507333,
+        "rebalanced_end": 82.13059815776299,
+        "lp_beats_rebalancer": false,
+        "k_grew": true
+      },
+      {
+        "sigma": 0.2,
+        "fee": 0.003,
+        "lvr_proxy": 7.06366237191083,
+        "continuous_lvr_v0_approx": 40.00000000000001,
+        "discrete_minus_continuous": -32.93633762808918,
+        "il": -0.6050845775397151,
+        "lp_end": 41.333284410695974,
+        "rebalanced_end": 48.396946782606804,
+        "lp_beats_rebalancer": false,
+        "k_grew": true
+      },
+      {
+        "sigma": 0.2,
+        "fee": 0.01,
+        "lvr_proxy": 6.665161593095533,
+        "continuous_lvr_v0_approx": 40.00000000000001,
+        "discrete_minus_continuous": -33.334838406904474,
+        "il": -0.6050845775397151,
+        "lp_end": 41.73178518951127,
+        "rebalanced_end": 48.396946782606804,
+        "lp_beats_rebalancer": false,
+        "k_grew": true
+      }
+    ],
+    "note": "Grid frozen in PRE_SPECIFIED_LVR_GRID. Discrete column is the rebalancer\u2212LP proxy. Continuous column is n\u00b7\u03c3\u00b2/8\u00b7V0. Signs are not a search result."
+  },
+  "mix": {
+    "planted_w": 0.4,
+    "hat_w_mech": 0.400000000000001,
+    "hat_w_ext": 0.5999999999999995,
+    "n": 80,
+    "recovered": true,
+    "note": "Synthetic instruments. Not an estimator on a mainnet mix."
   },
   "solvent_liquidatable": {
     "price": 1.0,
@@ -176,6 +343,8 @@
       "baseline": {
         "n_liq_events": 5,
         "p_end": 0.49163812359425285,
+        "p_after_shock": 0.5000000096252221,
+        "extra_dump": 0.008361886030969212,
         "amplification": 0.9832762282600016,
         "config": {
           "x": 10000.0,
@@ -189,6 +358,8 @@
       "deeper_pool": {
         "n_liq_events": 5,
         "p_end": 0.49831065051017376,
+        "p_after_shock": 0.5000000096252221,
+        "extra_dump": 0.0016893591150483056,
         "amplification": 0.9966212818349452,
         "config": {
           "x": 50000.0,
@@ -202,6 +373,8 @@
       "smaller_chunks": {
         "n_liq_events": 5,
         "p_end": 0.49163815016614903,
+        "p_after_shock": 0.5000000096252221,
+        "extra_dump": 0.008361859459073029,
         "amplification": 0.983276281403793,
         "config": {
           "x": 10000.0,
@@ -215,6 +388,8 @@
       "twap5": {
         "n_liq_events": 5,
         "p_end": 0.49163814651153354,
+        "p_after_shock": 0.5000000096252221,
+        "extra_dump": 0.008361863113688528,
         "amplification": 0.9832762740945621,
         "config": {
           "x": 10000.0,
@@ -228,6 +403,8 @@
       "safer_threshold": {
         "n_liq_events": 5,
         "p_end": 0.49163812359425285,
+        "p_after_shock": 0.5000000096252221,
+        "extra_dump": 0.008361886030969212,
         "amplification": 0.9832762282600016,
         "config": {
           "x": 10000.0,
@@ -241,6 +418,8 @@
       "higher_fee": {
         "n_liq_events": 5,
         "p_end": 0.4916768651754959,
+        "p_after_shock": 0.5000000103223609,
+        "extra_dump": 0.008323145146864941,
         "amplification": 0.9833537100499281,
         "config": {
           "x": 10000.0,
@@ -252,7 +431,93 @@
         }
       }
     },
-    "note": "Deeper pool cuts amplification here. Longer TWAP can cut or raise n_liq depending on the shock clock \u2014 compare with cascade.compare_oracles."
+    "n_liq_events_values": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "n_liq_events_all_equal": true,
+    "ranked_by_p_end_ascending": [
+      {
+        "name": "baseline",
+        "p_end": 0.49163812359425285,
+        "extra_dump": 0.008361886030969212,
+        "n_liq_events": 5
+      },
+      {
+        "name": "safer_threshold",
+        "p_end": 0.49163812359425285,
+        "extra_dump": 0.008361886030969212,
+        "n_liq_events": 5
+      },
+      {
+        "name": "twap5",
+        "p_end": 0.49163814651153354,
+        "extra_dump": 0.008361863113688528,
+        "n_liq_events": 5
+      },
+      {
+        "name": "smaller_chunks",
+        "p_end": 0.49163815016614903,
+        "extra_dump": 0.008361859459073029,
+        "n_liq_events": 5
+      },
+      {
+        "name": "higher_fee",
+        "p_end": 0.4916768651754959,
+        "extra_dump": 0.008323145146864941,
+        "n_liq_events": 5
+      },
+      {
+        "name": "deeper_pool",
+        "p_end": 0.49831065051017376,
+        "extra_dump": 0.0016893591150483056,
+        "n_liq_events": 5
+      }
+    ],
+    "ranked_by_extra_dump_descending": [
+      {
+        "name": "baseline",
+        "p_end": 0.49163812359425285,
+        "extra_dump": 0.008361886030969212,
+        "n_liq_events": 5
+      },
+      {
+        "name": "safer_threshold",
+        "p_end": 0.49163812359425285,
+        "extra_dump": 0.008361886030969212,
+        "n_liq_events": 5
+      },
+      {
+        "name": "twap5",
+        "p_end": 0.49163814651153354,
+        "extra_dump": 0.008361863113688528,
+        "n_liq_events": 5
+      },
+      {
+        "name": "smaller_chunks",
+        "p_end": 0.49163815016614903,
+        "extra_dump": 0.008361859459073029,
+        "n_liq_events": 5
+      },
+      {
+        "name": "higher_fee",
+        "p_end": 0.4916768651754959,
+        "extra_dump": 0.008323145146864941,
+        "n_liq_events": 5
+      },
+      {
+        "name": "deeper_pool",
+        "p_end": 0.49831065051017376,
+        "extra_dump": 0.0016893591150483056,
+        "n_liq_events": 5
+      }
+    ],
+    "ranking_rule": "Do not rank on n_liq_events. They can tie while p still moves. Rank p_end (lower = more price damage) and extra_dump = p_after_shock \u2212 p_end. Do not retune the shock to un-tie counts.",
+    "note": "Deeper pool cuts extra dump here. Longer TWAP is a shock-clock ranking \u2014 compare with cascade.compare_oracles."
   },
   "concentrated": {
     "in_range": true,
@@ -260,6 +525,39 @@
     "full_range_value": 19999.98,
     "value_ratio": 0.2928935117069642,
     "all_x": false,
-    "all_y": false
+    "all_y": false,
+    "in_range_swap": {
+      "dx": 50.0,
+      "dy": 49.75124378109467,
+      "p0": 1.0,
+      "p1": 0.9900745031063587,
+      "still_in_range": true,
+      "x0": 2928.9321881345254,
+      "y0": 2928.9321881345245,
+      "virtual_k": 100000000.0,
+      "virtual_k_after": 100000000.0,
+      "note": "Virtual-reserve algebra inside one band. Not a production Uniswap v3 swap.",
+      "x1": 2978.9321881345245,
+      "y1": 2879.18094435343,
+      "real_dx": 49.99999999999909,
+      "real_dy": 49.75124378109467
+    },
+    "swap_that_would_exit": {
+      "dx": 8000.0,
+      "dy": 4444.444444444444,
+      "p0": 1.0,
+      "p1": 0.30864197530864196,
+      "still_in_range": false,
+      "x0": 2928.9321881345254,
+      "y0": 2928.9321881345245,
+      "virtual_k": 100000000.0,
+      "virtual_k_after": 100000000.0,
+      "note": "Virtual-reserve algebra inside one band. Not a production Uniswap v3 swap.",
+      "x1": null,
+      "y1": null,
+      "real_dx": null,
+      "real_dy": null,
+      "would_exit_range": true
+    }
   }
 }

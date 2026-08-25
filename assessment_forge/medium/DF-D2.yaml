@@ -1,0 +1,65 @@
+repository: defi-market-microstructure-mechanism-stress-lab
+domain: Tokenomics & Decentralized Finance
+revision_notes: added in packaging pass
+id: DF-D2
+difficulty: Medium
+subdomain: LVR
+learning_objective: Discrete LVR proxy is not n·σ²/8·V0 and not IL.
+stem: 'On the seed-7 fee-free path (n=40, σ=0.08, V0=200) the lab reports three gaps: IL versus
+  hold, a discrete LVR proxy (50/50 rebalancer minus LP), and n·σ²/8·V0. Arb pins the pool
+  to the external price each step. Which is licensed?
+
+  '
+options:
+  A: All three numbers must match because they are 'LP loss'.
+  B: They are different objects. The discrete proxy is rebalancer−LP. The continuous column
+    freezes V at V0. Neither is the Milionis integral along V_t. IL uses a static hold.
+  C: n·σ²/8·V0 is the executable fee APR.
+  D: If arb pins the spot, LVR must be zero.
+  E: IL is the only licensed number; discard the others.
+  F: The continuous column is a live Uniswap backtest.
+  G: HF<1 equals the discrete proxy.
+  H: Kyle λ equals σ²/8.
+  I: Matching the proxy to 2.80 licenses treating it as the integral.
+  J: Fees are already in the V0 freeze, so f=0 is required for the discrete proxy only.
+correct_option: B
+solution_summary: Three labelled objects. Spot alignment does not zero LVR.
+derivation: V0=200, n=40, σ=0.08 → nσ²/8 V0=6.4. Discrete proxy on this path is ~2.80. IL
+  ~ −17%.
+assumptions:
+- fee 0 on this stem
+- synthetic GBM steps
+- Y numeraire
+distractor_rationales:
+  A: Benchmarks differ.
+  C: Not a fee.
+  D: Alignment is the arb; LP still trails the rebalancer.
+  E: Lab reports all three, labelled.
+  F: Synthetic.
+  G: Wrong module.
+  H: Category error.
+  I: CORRECT_NUMBER_INVALID_REASONING.
+  J: V0 freeze ignores fees; discrete path can include f.
+misconception_tags:
+  A: IL_VS_LVR
+  C: WRONG_DENOMINATOR
+  D: WRONG_BENCHMARK
+  E: IL_VS_LVR
+  F: VIOLATED_ASSUMPTION
+  G: LIQUIDATION_VS_INSOLVENCY
+  H: WRONG_DENOMINATOR
+  I: APPROXIMATION_OUTSIDE_RANGE
+  J: VIOLATED_ASSUMPTION
+difficulty_rationale: Three named gaps. Intro given the labels.
+uniqueness_audit: If the stem asked only IL vs hold, B still true but DF-B2 already keys that.
+  This stem requires distinguishing the V0 freeze.
+references:
+- Milionis, Wang, Zhang, Automated Market Making and Loss-Versus-Rebalancing, 2022 (intuition
+  only).
+verification:
+  primary: tests/test_mix_lvr_cl.py::test_lvr_proxy_labelled_discrete
+  invariant: lvr_proxy != il
+  independent: 40*(0.08**2)/8*200=6.4
+option_flip_map:
+  current: B
+  if_path_integral_shipped: restem the continuous column

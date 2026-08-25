@@ -53,6 +53,34 @@ def _arb_to(pool: Pool, p: float, tol: float = 1e-10) -> None:
         pool.sell_y(target_y - pool.y)
 
 
+def continuous_lvr_v0_approx(v0: float, sigma_per_step: float, n: int) -> float:
+    """n · (σ²/8) · V0.
+
+    Instantaneous 50/50 CFMM LVR *rate* is σ²/8 of pool value (Milionis et al.
+    intuition). Here σ is the per-step log-vol of the discrete path and V is
+    frozen at V0. This is not the integral of (σ²/8) V_t along the path, and
+    it is not the discrete rebalancer-minus-LP proxy.
+    """
+    if v0 <= 0 or n < 0:
+        raise ValueError("v0>0 and n>=0")
+    return (sigma_per_step**2 / 8.0) * v0 * n
+
+
+# Frozen in source before looking at signs. Do not add a cell because a sign
+# was ugly. Seed and n are the same as the flagship path.
+PRE_SPECIFIED_LVR_GRID: tuple[tuple[float, float], ...] = (
+    (0.04, 0.0),
+    (0.04, 0.003),
+    (0.08, 0.0),
+    (0.08, 0.003),
+    (0.08, 0.01),
+    (0.12, 0.003),
+    (0.12, 0.01),
+    (0.20, 0.003),
+    (0.20, 0.01),
+)
+
+
 def path_lvr_vs_il(
     x0: float = 100.0,
     y0: float = 100.0,
@@ -64,14 +92,18 @@ def path_lvr_vs_il(
 ) -> dict:
     rng = np.random.default_rng(seed)
     p0 = y0 / x0
+    v0 = x0 * p0 + y0
     prices = np.exp(np.log(p0) + np.cumsum(rng.normal(0.0, sigma, size=n)))
     pool = Pool(x0, y0, fee=fee)
-    lp_v = [x0 * p0 + y0]
+    lp_v = [v0]
+    k0 = pool.k
     for p in prices:
         _arb_to(pool, float(p))
         lp_v.append(pool.x * float(p) + pool.y)
     reb = rebalanced_value(x0, y0, prices)
     hold = values(x0, y0, float(prices[-1]))
+    lvr_proxy = float(reb[-1]) - lp_v[-1]
+    approx = continuous_lvr_v0_approx(v0, sigma, n)
     return {
         "p0": p0,
         "p_end": float(prices[-1]),
@@ -79,7 +111,50 @@ def path_lvr_vs_il(
         "rebalanced_end": float(reb[-1]),
         "hold_end": hold["v_hold"],
         "il": hold["il"],
-        "lvr_proxy": float(reb[-1]) - lp_v[-1],
+        "lvr_proxy": lvr_proxy,
+        "lvr_proxy_label": "discrete: 50/50 rebalancer minus LP, not a path integral",
+        "continuous_lvr_v0_approx": approx,
         "fee": fee,
+        "sigma": sigma,
+        "n": n,
+        "k_grew": pool.k > k0 + 1e-12,
         "lp_trails_rebalancer": lp_v[-1] < float(reb[-1]),
+        "lp_beats_rebalancer": lp_v[-1] > float(reb[-1]),
+    }
+
+
+def lvr_sigma_fee_grid(
+    *,
+    n: int = 40,
+    seed: int = 7,
+    x0: float = 100.0,
+    y0: float = 100.0,
+) -> dict:
+    rows = []
+    for sigma, fee in PRE_SPECIFIED_LVR_GRID:
+        d = path_lvr_vs_il(x0, y0, n=n, sigma=sigma, fee=fee, seed=seed)
+        rows.append(
+            {
+                "sigma": sigma,
+                "fee": fee,
+                "lvr_proxy": d["lvr_proxy"],
+                "continuous_lvr_v0_approx": d["continuous_lvr_v0_approx"],
+                "discrete_minus_continuous": d["lvr_proxy"] - d["continuous_lvr_v0_approx"],
+                "il": d["il"],
+                "lp_end": d["lp_end"],
+                "rebalanced_end": d["rebalanced_end"],
+                "lp_beats_rebalancer": d["lp_beats_rebalancer"],
+                "k_grew": d["k_grew"],
+            }
+        )
+    return {
+        "pre_specified": [{"sigma": s, "fee": f} for s, f in PRE_SPECIFIED_LVR_GRID],
+        "n": n,
+        "seed": seed,
+        "rows": rows,
+        "note": (
+            "Grid frozen in PRE_SPECIFIED_LVR_GRID. Discrete column is the "
+            "rebalancer−LP proxy. Continuous column is n·σ²/8·V0. Signs are "
+            "not a search result."
+        ),
     }

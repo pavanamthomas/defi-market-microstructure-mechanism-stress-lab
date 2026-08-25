@@ -1,0 +1,65 @@
+repository: defi-market-microstructure-mechanism-stress-lab
+domain: Tokenomics & Decentralized Finance
+revision_notes: added in packaging pass
+id: DF-D3
+difficulty: Expert
+subdomain: LVR
+learning_objective: (σ, f) grid is pre-specified; do not add a cell after seeing a sign.
+stem: 'PRE_SPECIFIED_LVR_GRID is frozen in source: nine (σ, f) pairs, same n and seed as the
+  flagship path. After running, one cell with high fee shows the LP beating the rebalancer
+  on the discrete proxy. A reviewer wants a tenth cell at an even higher fee ''to make the
+  sign robust''. Which is licensed?
+
+  '
+options:
+  A: Add the cell; robustness is more cells after seeing the sign.
+  B: Refuse the extra cell. The grid is the design. A sign on a frozen grid is evidence; a
+    cell added to chase a sign is selection.
+  C: Delete every fee>0 cell because k growth is cheating.
+  D: Replace the discrete proxy with IL so the sign cannot flip.
+  E: The tenth cell is required by xy=k.
+  F: Report only n_liq_events from the redesign table.
+  G: Import Kyle λ from the other lab and average it in.
+  H: The LP-beats-rebalancer cell licenses a live fee-tier recommendation.
+  I: 4-decimal agreement of proxy and V0 freeze licenses adding cells.
+  J: Always set f=0 after seeing a positive proxy.
+correct_option: B
+solution_summary: Pre-specification is the identification choice. Do not search the grid.
+derivation: Grid listed in lvr.PRE_SPECIFIED_LVR_GRID. Tests assert row pairs equal that tuple.
+assumptions:
+- synthetic paths
+- discrete proxy
+- same seed/n
+distractor_rationales:
+  A: That is post-hoc search.
+  C: Fee cells are in the frozen design.
+  D: Different benchmark.
+  E: Invariant does not choose cells.
+  F: Wrong ranking object.
+  G: Must not import mmxlab.
+  H: Synthetic, not a product.
+  I: Rounding slogan.
+  J: Search in the other direction.
+misconception_tags:
+  A: SELECTION_ON_SIGN
+  C: VIOLATED_ASSUMPTION
+  D: IL_VS_LVR
+  E: VIOLATED_ASSUMPTION
+  F: WRONG_BENCHMARK
+  G: CATEGORY_ERROR
+  H: VIOLATED_ASSUMPTION
+  I: APPROXIMATION_OUTSIDE_RANGE
+  J: SELECTION_ON_SIGN
+difficulty_rationale: Research-design discipline. Expert.
+uniqueness_audit: If the tenth cell had been in the original tuple, B would be a different
+  claim. Stem is post-hoc add.
+references:
+- Milionis et al. LVR (benchmark). Pre-specification as identification, not a citation of
+  a fee-tier paper.
+verification:
+  primary: tests/test_mix_lvr_cl.py::test_lvr_grid_is_pre_specified_not_searched
+  invariant: pairs == list(PRE_SPECIFIED_LVR_GRID)
+  independent: nine frozen pairs in source
+option_flip_map:
+  current: B
+  if_cell_was_prelisted: restem; B would not apply

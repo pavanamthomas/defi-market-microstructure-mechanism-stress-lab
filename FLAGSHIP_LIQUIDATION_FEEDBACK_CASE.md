@@ -37,7 +37,7 @@ k accounting per swap. HF arithmetic 120×0.8/100=0.96. Tests in `test_cascade.p
 
 ## 13. Sensitivity
 
-Deeper pool, smaller close factor, TWAP window: `redesign_table()`. On the current shock, n_liq_events can sit still while p_end moves — a ranking of “how many events” is not a ranking of “how far p moved.”
+Deeper pool, smaller close factor, TWAP window: `redesign_table()`. Rank **p_end** and **extra_dump** (p_after_shock − p_end). On the current shock, `n_liq_events` can sit still while p still moves. Do not retune the shock to un-tie counts.
 
 ## 14. Limits
 

@@ -7,10 +7,11 @@ from pathlib import Path
 
 from defxlab.amm import Pool, finite_vs_spot
 from defxlab.cascade import compare_oracles, run_cascade
-from defxlab.concentrated import capital_efficiency
+from defxlab.concentrated import capital_efficiency, swap_in_range_fee_free
 from defxlab.il import values
 from defxlab.lending import solvent_but_liquidatable
-from defxlab.lvr import path_lvr_vs_il
+from defxlab.lvr import lvr_sigma_fee_grid, path_lvr_vs_il
+from defxlab.mix import estimate_weight
 from defxlab.ordering import ordering_gap
 from defxlab.redesign import redesign_table
 
@@ -37,12 +38,18 @@ def run_all() -> dict:
             "licensed": "relative IL negative, absolute value in Y still up",
         },
         "lvr": lvr,
+        "lvr_grid": lvr_sigma_fee_grid(),
+        "mix": estimate_weight(),
         "solvent_liquidatable": solvent_but_liquidatable(1.0),
         "cascade_spot": {k: run_cascade(oracle="spot")[k] for k in ("n_liquidated", "p_end", "amplification", "liquidated")},
         "oracles": compare_oracles(),
         "ordering": ordering_gap(),
         "redesign": redesign_table(),
-        "concentrated": capital_efficiency(10_000.0, 1.0, 0.5, 2.0),
+        "concentrated": {
+            **capital_efficiency(10_000.0, 1.0, 0.5, 2.0),
+            "in_range_swap": swap_in_range_fee_free(10_000.0, 1.0, 0.5, 2.0, 50.0),
+            "swap_that_would_exit": swap_in_range_fee_free(10_000.0, 1.0, 0.5, 2.0, 8_000.0),
+        },
     }
 
 

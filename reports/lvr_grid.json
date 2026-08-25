@@ -1,0 +1,153 @@
+{
+  "pre_specified": [
+    {
+      "sigma": 0.04,
+      "fee": 0.0
+    },
+    {
+      "sigma": 0.04,
+      "fee": 0.003
+    },
+    {
+      "sigma": 0.08,
+      "fee": 0.0
+    },
+    {
+      "sigma": 0.08,
+      "fee": 0.003
+    },
+    {
+      "sigma": 0.08,
+      "fee": 0.01
+    },
+    {
+      "sigma": 0.12,
+      "fee": 0.003
+    },
+    {
+      "sigma": 0.12,
+      "fee": 0.01
+    },
+    {
+      "sigma": 0.2,
+      "fee": 0.003
+    },
+    {
+      "sigma": 0.2,
+      "fee": 0.01
+    }
+  ],
+  "n": 40,
+  "seed": 7,
+  "rows": [
+    {
+      "sigma": 0.04,
+      "fee": 0.0,
+      "lvr_proxy": 0.9510918903823153,
+      "continuous_lvr_v0_approx": 1.6,
+      "discrete_minus_continuous": -0.6489081096176847,
+      "il": -0.04797488366234459,
+      "lp_end": 145.79029277060192,
+      "rebalanced_end": 146.74138466098424,
+      "lp_beats_rebalancer": false,
+      "k_grew": false
+    },
+    {
+      "sigma": 0.04,
+      "fee": 0.003,
+      "lvr_proxy": 0.8308937592065035,
+      "continuous_lvr_v0_approx": 1.6,
+      "discrete_minus_continuous": -0.7691062407934965,
+      "il": -0.04797488366234459,
+      "lp_end": 145.91049090177773,
+      "rebalanced_end": 146.74138466098424,
+      "lp_beats_rebalancer": false,
+      "k_grew": true
+    },
+    {
+      "sigma": 0.08,
+      "fee": 0.0,
+      "lvr_proxy": 2.7989071544502906,
+      "continuous_lvr_v0_approx": 6.4,
+      "discrete_minus_continuous": -3.6010928455497098,
+      "il": -0.17125832558936038,
+      "lp_end": 106.2740473306891,
+      "rebalanced_end": 109.07295448513939,
+      "lp_beats_rebalancer": false,
+      "k_grew": false
+    },
+    {
+      "sigma": 0.08,
+      "fee": 0.003,
+      "lvr_proxy": 2.6239015008233793,
+      "continuous_lvr_v0_approx": 6.4,
+      "discrete_minus_continuous": -3.776098499176621,
+      "il": -0.17125832558936038,
+      "lp_end": 106.44905298431601,
+      "rebalanced_end": 109.07295448513939,
+      "lp_beats_rebalancer": false,
+      "k_grew": true
+    },
+    {
+      "sigma": 0.08,
+      "fee": 0.01,
+      "lvr_proxy": 2.212363713358215,
+      "continuous_lvr_v0_approx": 6.4,
+      "discrete_minus_continuous": -4.187636286641785,
+      "il": -0.17125832558936038,
+      "lp_end": 106.86059077178118,
+      "rebalanced_end": 109.07295448513939,
+      "lp_beats_rebalancer": false,
+      "k_grew": true
+    },
+    {
+      "sigma": 0.12,
+      "fee": 0.003,
+      "lvr_proxy": 4.470878861062772,
+      "continuous_lvr_v0_approx": 14.399999999999999,
+      "discrete_minus_continuous": -9.929121138937226,
+      "il": -0.32638012319131426,
+      "lp_end": 77.65971929670022,
+      "rebalanced_end": 82.13059815776299,
+      "lp_beats_rebalancer": false,
+      "k_grew": true
+    },
+    {
+      "sigma": 0.12,
+      "fee": 0.01,
+      "lvr_proxy": 4.020881032689658,
+      "continuous_lvr_v0_approx": 14.399999999999999,
+      "discrete_minus_continuous": -10.37911896731034,
+      "il": -0.32638012319131426,
+      "lp_end": 78.10971712507333,
+      "rebalanced_end": 82.13059815776299,
+      "lp_beats_rebalancer": false,
+      "k_grew": true
+    },
+    {
+      "sigma": 0.2,
+      "fee": 0.003,
+      "lvr_proxy": 7.06366237191083,
+      "continuous_lvr_v0_approx": 40.00000000000001,
+      "discrete_minus_continuous": -32.93633762808918,
+      "il": -0.6050845775397151,
+      "lp_end": 41.333284410695974,
+      "rebalanced_end": 48.396946782606804,
+      "lp_beats_rebalancer": false,
+      "k_grew": true
+    },
+    {
+      "sigma": 0.2,
+      "fee": 0.01,
+      "lvr_proxy": 6.665161593095533,
+      "continuous_lvr_v0_approx": 40.00000000000001,
+      "discrete_minus_continuous": -33.334838406904474,
+      "il": -0.6050845775397151,
+      "lp_end": 41.73178518951127,
+      "rebalanced_end": 48.396946782606804,
+      "lp_beats_rebalancer": false,
+      "k_grew": true
+    }
+  ],
+  "note": "Grid frozen in PRE_SPECIFIED_LVR_GRID. Discrete column is the rebalancer\u2212LP proxy. Continuous column is n\u00b7\u03c3\u00b2/8\u00b7V0. Signs are not a search result."
+}

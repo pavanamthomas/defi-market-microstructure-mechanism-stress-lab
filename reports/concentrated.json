@@ -4,5 +4,38 @@
   "full_range_value": 19999.98,
   "value_ratio": 0.2928935117069642,
   "all_x": false,
-  "all_y": false
+  "all_y": false,
+  "in_range_swap": {
+    "dx": 50.0,
+    "dy": 49.75124378109467,
+    "p0": 1.0,
+    "p1": 0.9900745031063587,
+    "still_in_range": true,
+    "x0": 2928.9321881345254,
+    "y0": 2928.9321881345245,
+    "virtual_k": 100000000.0,
+    "virtual_k_after": 100000000.0,
+    "note": "Virtual-reserve algebra inside one band. Not a production Uniswap v3 swap.",
+    "x1": 2978.9321881345245,
+    "y1": 2879.18094435343,
+    "real_dx": 49.99999999999909,
+    "real_dy": 49.75124378109467
+  },
+  "swap_that_would_exit": {
+    "dx": 8000.0,
+    "dy": 4444.444444444444,
+    "p0": 1.0,
+    "p1": 0.30864197530864196,
+    "still_in_range": false,
+    "x0": 2928.9321881345254,
+    "y0": 2928.9321881345245,
+    "virtual_k": 100000000.0,
+    "virtual_k_after": 100000000.0,
+    "note": "Virtual-reserve algebra inside one band. Not a production Uniswap v3 swap.",
+    "x1": null,
+    "y1": null,
+    "real_dx": null,
+    "real_dy": null,
+    "would_exit_range": true
+  }
 }

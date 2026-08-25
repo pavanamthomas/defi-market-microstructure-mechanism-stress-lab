@@ -6,6 +6,12 @@
   "hold_end": 128.23543284011387,
   "il": -0.17125832558936038,
   "lvr_proxy": 2.7989071544502906,
+  "lvr_proxy_label": "discrete: 50/50 rebalancer minus LP, not a path integral",
+  "continuous_lvr_v0_approx": 6.4,
   "fee": 0.0,
-  "lp_trails_rebalancer": true
+  "sigma": 0.08,
+  "n": 40,
+  "k_grew": false,
+  "lp_trails_rebalancer": true,
+  "lp_beats_rebalancer": false
 }

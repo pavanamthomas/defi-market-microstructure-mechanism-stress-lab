@@ -1,0 +1,62 @@
+repository: defi-market-microstructure-mechanism-stress-lab
+domain: Tokenomics & Decentralized Finance
+revision_notes: added in packaging pass
+id: DF-E2
+difficulty: Medium
+subdomain: oracles
+learning_objective: TWAP is a window statistic, not a safer spot.
+stem: 'Oracle.twap() is the arithmetic mean of the last W AMM spots. Window 1 is spot. A student
+  says any W>1 is uniformly safer for liquidations because it is slower. Which is licensed?
+
+  '
+options:
+  A: W>1 is uniformly safer for every shock process.
+  B: TWAP is a window mean of this pool’s spots. Whether it fires fewer liquidations depends
+    on the shock clock, not on 'slower' as a virtue.
+  C: TWAP equals the delayed oracle at the same lag.
+  D: TWAP conserves xy=k.
+  E: Geometric TWAP is required or the mean is invalid.
+  F: W=5 is the Aave deployment.
+  G: IL is the TWAP window.
+  H: A window of 1 licenses the naive finite-trade method.
+  I: PIN is 1/W.
+  J: Matching two windows to 4 decimals licenses W=15 for crashes.
+correct_option: B
+solution_summary: TWAP is an average of recorded spots. Safety is shock-dependent.
+derivation: twap = mean(hist[-W:]). compare_oracles() brief-dip vs crash.
+assumptions:
+- arithmetic mean
+- same pool spots
+- toy sequencer
+distractor_rationales:
+  A: DF-C2 already kills uniform safety.
+  C: Lag is a different operator.
+  D: Oracle is not the invariant.
+  E: This lab is arithmetic; geometric would restem.
+  F: Synthetic.
+  G: Wrong module.
+  H: Spot vs trade is DF-A1.
+  I: Category error.
+  J: Rounding slogan.
+misconception_tags:
+  A: SPOT_VS_TWAP
+  C: WRONG_TIMING
+  D: VIOLATED_ASSUMPTION
+  E: VIOLATED_ASSUMPTION
+  F: VIOLATED_ASSUMPTION
+  G: IL_VS_LVR
+  H: MARGINAL_VS_AVERAGE
+  I: WRONG_DENOMINATOR
+  J: APPROXIMATION_OUTSIDE_RANGE
+difficulty_rationale: Definition plus the uniform-safety trap.
+uniqueness_audit: If the stem compared only delayed vs spot on a brief dip, DF-C2 keys that.
+  This stem is the TWAP operator itself.
+references:
+- Angeris and Chitra, Improved Price Oracles, 2020.
+verification:
+  primary: src/defxlab/oracle.py twap()
+  invariant: window 1 == spot
+  independent: mean of last W spots
+option_flip_map:
+  current: B
+  if_geometric_twap: restem E

@@ -3,6 +3,8 @@
     "baseline": {
       "n_liq_events": 5,
       "p_end": 0.49163812359425285,
+      "p_after_shock": 0.5000000096252221,
+      "extra_dump": 0.008361886030969212,
       "amplification": 0.9832762282600016,
       "config": {
         "x": 10000.0,
@@ -16,6 +18,8 @@
     "deeper_pool": {
       "n_liq_events": 5,
       "p_end": 0.49831065051017376,
+      "p_after_shock": 0.5000000096252221,
+      "extra_dump": 0.0016893591150483056,
       "amplification": 0.9966212818349452,
       "config": {
         "x": 50000.0,
@@ -29,6 +33,8 @@
     "smaller_chunks": {
       "n_liq_events": 5,
       "p_end": 0.49163815016614903,
+      "p_after_shock": 0.5000000096252221,
+      "extra_dump": 0.008361859459073029,
       "amplification": 0.983276281403793,
       "config": {
         "x": 10000.0,
@@ -42,6 +48,8 @@
     "twap5": {
       "n_liq_events": 5,
       "p_end": 0.49163814651153354,
+      "p_after_shock": 0.5000000096252221,
+      "extra_dump": 0.008361863113688528,
       "amplification": 0.9832762740945621,
       "config": {
         "x": 10000.0,
@@ -55,6 +63,8 @@
     "safer_threshold": {
       "n_liq_events": 5,
       "p_end": 0.49163812359425285,
+      "p_after_shock": 0.5000000096252221,
+      "extra_dump": 0.008361886030969212,
       "amplification": 0.9832762282600016,
       "config": {
         "x": 10000.0,
@@ -68,6 +78,8 @@
     "higher_fee": {
       "n_liq_events": 5,
       "p_end": 0.4916768651754959,
+      "p_after_shock": 0.5000000103223609,
+      "extra_dump": 0.008323145146864941,
       "amplification": 0.9833537100499281,
       "config": {
         "x": 10000.0,
@@ -79,5 +91,91 @@
       }
     }
   },
-  "note": "Deeper pool cuts amplification here. Longer TWAP can cut or raise n_liq depending on the shock clock \u2014 compare with cascade.compare_oracles."
+  "n_liq_events_values": [
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+  ],
+  "n_liq_events_all_equal": true,
+  "ranked_by_p_end_ascending": [
+    {
+      "name": "baseline",
+      "p_end": 0.49163812359425285,
+      "extra_dump": 0.008361886030969212,
+      "n_liq_events": 5
+    },
+    {
+      "name": "safer_threshold",
+      "p_end": 0.49163812359425285,
+      "extra_dump": 0.008361886030969212,
+      "n_liq_events": 5
+    },
+    {
+      "name": "twap5",
+      "p_end": 0.49163814651153354,
+      "extra_dump": 0.008361863113688528,
+      "n_liq_events": 5
+    },
+    {
+      "name": "smaller_chunks",
+      "p_end": 0.49163815016614903,
+      "extra_dump": 0.008361859459073029,
+      "n_liq_events": 5
+    },
+    {
+      "name": "higher_fee",
+      "p_end": 0.4916768651754959,
+      "extra_dump": 0.008323145146864941,
+      "n_liq_events": 5
+    },
+    {
+      "name": "deeper_pool",
+      "p_end": 0.49831065051017376,
+      "extra_dump": 0.0016893591150483056,
+      "n_liq_events": 5
+    }
+  ],
+  "ranked_by_extra_dump_descending": [
+    {
+      "name": "baseline",
+      "p_end": 0.49163812359425285,
+      "extra_dump": 0.008361886030969212,
+      "n_liq_events": 5
+    },
+    {
+      "name": "safer_threshold",
+      "p_end": 0.49163812359425285,
+      "extra_dump": 0.008361886030969212,
+      "n_liq_events": 5
+    },
+    {
+      "name": "twap5",
+      "p_end": 0.49163814651153354,
+      "extra_dump": 0.008361863113688528,
+      "n_liq_events": 5
+    },
+    {
+      "name": "smaller_chunks",
+      "p_end": 0.49163815016614903,
+      "extra_dump": 0.008361859459073029,
+      "n_liq_events": 5
+    },
+    {
+      "name": "higher_fee",
+      "p_end": 0.4916768651754959,
+      "extra_dump": 0.008323145146864941,
+      "n_liq_events": 5
+    },
+    {
+      "name": "deeper_pool",
+      "p_end": 0.49831065051017376,
+      "extra_dump": 0.0016893591150483056,
+      "n_liq_events": 5
+    }
+  ],
+  "ranking_rule": "Do not rank on n_liq_events. They can tie while p still moves. Rank p_end (lower = more price damage) and extra_dump = p_after_shock \u2212 p_end. Do not retune the shock to un-tie counts.",
+  "note": "Deeper pool cuts extra dump here. Longer TWAP is a shock-clock ranking \u2014 compare with cascade.compare_oracles."
 }
