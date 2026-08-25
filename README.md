@@ -23,7 +23,7 @@ Also: [tests/](tests/) · [assessment_forge/](assessment_forge/) · [docs/LOB_VS
 
 1. **Correct spot, wrong finite trade.** Marginal p=y/x. Average on a sale is y/(x+Δx).
 2. **IL with a higher Y-value.** r=2: IL ≈ −5.72%, V_lp 283 > V0 200, still below the hold at 300.
-3. **Arb helps the quote and still trails a rebalancer.** Discrete LVR proxy +2.80 on seed-7; n·σ²/8·V0 is a different number. IL is a third gap (−17%).
+3. **Arb helps the quote and still trails a rebalancer.** Discrete LVR proxy +2.80 on seed-7; n·σ²/8·V0 and Σ(σ²/8)V_t are different numbers. IL is another gap (−17%).
 4. **Solvent and liquidatable.** Equity 20, HF 0.96, threshold 0.8.
 5. **Oracle “safety” is a shock-process ranking.** Delayed oracle: 1 liquidation on a brief dip vs 3 for spot, because it was stale — the same latency that is late on a crash.
 
@@ -44,6 +44,6 @@ No RPC. No keys. Seed 7.
 
 ## Limits
 
-A swap is this `Pool`, not Uniswap. In-range v3 swaps are virtual-reserve algebra inside one band, not a production NFT or tick bitmap. LVR has a discrete rebalancer-minus-LP proxy **and** an n·σ²/8·V0 column; neither is the Milionis integral of (σ²/8)V_t. The mixing-weight OLS recovers a **planted** weight on synthetic instruments. Liquidations are toy transfers. Ordering experiments are a sequencer diagram, not MEV extraction. The LOB comparison is a written analogy; this package does not import the execution-stress lab.
+A swap is this `Pool`, not Uniswap. In-range v3 swaps are virtual-reserve algebra inside one band, not a production NFT or tick bitmap. LVR has a discrete rebalancer-minus-LP proxy, an n·σ²/8·V0 freeze, and a Σ(σ²/8)V_t Riemann sum; none is a live Uniswap backtest. The mixing-weight OLS recovers a **planted** weight on synthetic instruments. Liquidations are toy transfers. Ordering experiments are a sequencer diagram, not MEV extraction. The LOB comparison is a written analogy; this package does not import the execution-stress lab.
 
 This Origin environment has one git URL. DeFi lives on an orphan branch until it is copied into a repository named `defi-market-microstructure-mechanism-stress-lab`. See [PACKAGING.md](PACKAGING.md).

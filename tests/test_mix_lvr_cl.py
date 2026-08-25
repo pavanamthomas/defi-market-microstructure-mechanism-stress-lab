@@ -24,7 +24,10 @@ def test_lvr_proxy_labelled_discrete() -> None:
     d = path_lvr_vs_il()
     assert "discrete" in d["lvr_proxy_label"]
     assert d["continuous_lvr_v0_approx"] > 0
+    assert d["continuous_lvr_path_integral"] > 0
     assert d["lvr_proxy"] != d["continuous_lvr_v0_approx"]
+    assert d["lvr_proxy"] != d["continuous_lvr_path_integral"]
+    assert d["continuous_lvr_path_integral"] != d["continuous_lvr_v0_approx"]
 
 
 def test_in_range_swap_matches_real_reserves() -> None:

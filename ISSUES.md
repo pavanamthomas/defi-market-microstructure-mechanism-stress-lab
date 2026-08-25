@@ -10,9 +10,9 @@ The protocol asked for two repositories. This clone has one remote (`tmp-003f74d
 
 `estimate_weight` recovers a planted `w` because ε_mech and ε_ext are constructed in the same function. A cascade path where those two moves are collinear, or a mainnet dump mixed with other flow, is not identified.
 
-## LVR: two numbers, neither the integral
+## LVR: three numbers, none a live backtest
 
-`lvr_proxy` is rebalancer minus LP on a discrete arb path. `continuous_lvr_v0_approx` is n·σ²/8·V0. The Milionis-style integral along V_t is not computed. Fee income is visible as k-growth, not as a closed-form offset to LVR.
+`lvr_proxy` is rebalancer minus LP on a discrete arb path. `continuous_lvr_v0_approx` is n·σ²/8·V0. `continuous_lvr_path_integral` is Σ(σ²/8)V_t. None is a Uniswap fee-tier recommendation. Fees still enter the discrete path as k-growth, not as a closed-form offset.
 
 ## Concentrated liquidity stops at the band edge
 

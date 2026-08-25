@@ -53,6 +53,20 @@ def _arb_to(pool: Pool, p: float, tol: float = 1e-10) -> None:
         pool.sell_y(target_y - pool.y)
 
 
+def continuous_lvr_path_integral(values: np.ndarray, sigma_per_step: float) -> float:
+    """Σ_t (σ²/8) V_t with Δt = 1.
+
+    V_t is the LP mark at the start of each step (len n, not n+1). This is
+    still a Riemann sum, not a stochastic integral, and not the discrete
+    rebalancer-minus-LP proxy. Fees are in V_t only insofar as they already
+    changed the mark.
+    """
+    v = np.asarray(values, dtype=float)
+    if v.size == 0 or np.any(v <= 0):
+        raise ValueError("need positive marks")
+    return float((sigma_per_step**2 / 8.0) * np.sum(v))
+
+
 def continuous_lvr_v0_approx(v0: float, sigma_per_step: float, n: int) -> float:
     """n · (σ²/8) · V0.
 
@@ -102,24 +116,29 @@ def path_lvr_vs_il(
         lp_v.append(pool.x * float(p) + pool.y)
     reb = rebalanced_value(x0, y0, prices)
     hold = values(x0, y0, float(prices[-1]))
-    lvr_proxy = float(reb[-1]) - lp_v[-1]
-    approx = continuous_lvr_v0_approx(v0, sigma, n)
+    lp_v = np.array(lp_v, dtype=float)
+    lvr_proxy = float(reb[-1]) - float(lp_v[-1])
+    approx_v0 = continuous_lvr_v0_approx(v0, sigma, n)
+    approx_path = continuous_lvr_path_integral(lp_v[:-1], sigma)
     return {
         "p0": p0,
         "p_end": float(prices[-1]),
-        "lp_end": lp_v[-1],
+        "lp_end": float(lp_v[-1]),
         "rebalanced_end": float(reb[-1]),
         "hold_end": hold["v_hold"],
         "il": hold["il"],
         "lvr_proxy": lvr_proxy,
         "lvr_proxy_label": "discrete: 50/50 rebalancer minus LP, not a path integral",
-        "continuous_lvr_v0_approx": approx,
+        "continuous_lvr_v0_approx": approx_v0,
+        "continuous_lvr_path_integral": approx_path,
+        "path_integral_minus_v0_freeze": approx_path - approx_v0,
+        "discrete_minus_path_integral": lvr_proxy - approx_path,
         "fee": fee,
         "sigma": sigma,
         "n": n,
         "k_grew": pool.k > k0 + 1e-12,
-        "lp_trails_rebalancer": lp_v[-1] < float(reb[-1]),
-        "lp_beats_rebalancer": lp_v[-1] > float(reb[-1]),
+        "lp_trails_rebalancer": float(lp_v[-1]) < float(reb[-1]),
+        "lp_beats_rebalancer": float(lp_v[-1]) > float(reb[-1]),
     }
 
 
@@ -139,7 +158,9 @@ def lvr_sigma_fee_grid(
                 "fee": fee,
                 "lvr_proxy": d["lvr_proxy"],
                 "continuous_lvr_v0_approx": d["continuous_lvr_v0_approx"],
+                "continuous_lvr_path_integral": d["continuous_lvr_path_integral"],
                 "discrete_minus_continuous": d["lvr_proxy"] - d["continuous_lvr_v0_approx"],
+                "discrete_minus_path_integral": d["discrete_minus_path_integral"],
                 "il": d["il"],
                 "lp_end": d["lp_end"],
                 "rebalanced_end": d["rebalanced_end"],
@@ -154,7 +175,7 @@ def lvr_sigma_fee_grid(
         "rows": rows,
         "note": (
             "Grid frozen in PRE_SPECIFIED_LVR_GRID. Discrete column is the "
-            "rebalancer−LP proxy. Continuous column is n·σ²/8·V0. Signs are "
-            "not a search result."
+            "rebalancer−LP proxy. V0 column is n·σ²/8·V0. Path-integral column "
+            "is Σ(σ²/8)V_t. Signs are not a search result."
         ),
     }

@@ -5,7 +5,7 @@ Closed items stay in git. Open items are identification problems, not a backlog.
 ## Closed in this tree
 
 - Planted mixing-weight OLS in `mix.py` recovers `w` on synthetic instruments (`hat_w` within 0.08 of 0.4 on seed 7, n=80).
-- Pre-specified `(σ, f)` LVR grid in `lvr.PRE_SPECIFIED_LVR_GRID`. Discrete proxy and n·σ²/8·V0 are both reported. Cells were not added after seeing signs.
+- Pre-specified `(σ, f)` LVR grid in `lvr.PRE_SPECIFIED_LVR_GRID`. Discrete proxy, n·σ²/8·V0, and Σ(σ²/8)V_t are reported. Cells were not added after seeing signs.
 
 ## Open
 
@@ -19,11 +19,7 @@ Closed items stay in git. Open items are identification problems, not a backlog.
 
 ### Continuous LVR along V_t
 
-**Question:** Does the discrete rebalancer-minus-LP proxy track ∫(σ²/8)V_t dt on these paths?
-
-**Why unresolved:** The continuous column freezes V at V0. Fees enter the discrete path; they do not enter the V0 formula.
-
-**Success:** A pre-specified comparison of proxy vs path integral vs V0 freeze, no cell added because a sign was ugly.
+**Closed as a Riemann sum on this path.** Open as the Milionis stochastic integral / fee-adjusted LVR on a live pool. `continuous_lvr_path_integral` is Σ(σ²/8)V_t with Δt=1. It is not the discrete proxy and not a Uniswap backtest.
 
 ### Production concentrated liquidity
 
