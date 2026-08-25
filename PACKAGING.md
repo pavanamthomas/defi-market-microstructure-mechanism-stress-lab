@@ -41,6 +41,10 @@ The first repository can be renamed from `tmp-003f74d86dd2afc8` to `market-micro
 
 Create a second Origin/GitHub repository from a session that only has `tmp-003f74d86dd2afc8`. Pushing DeFi to `main` here would mix the labs and is forbidden.
 
+**Attempted this session:** `git push` of this orphan to
+`https://origin.cursor.com/git/pavanam-thomas/defi-market-microstructure-mechanism-stress-lab.git`
+returned **HTTP 403**. Isolation remains a host-side action: create that empty repo, then run the export commands above.
+
 ## Author
 
 Independent research implementation by Pavanam Thomas (`thomaspavanam@gmail.com`). Not a desk, AUM, CFA, or protocol-employment claim.
