@@ -45,6 +45,8 @@ Create a second Origin/GitHub repository from a session that only has `tmp-003f7
 `https://origin.cursor.com/git/pavanam-thomas/defi-market-microstructure-mechanism-stress-lab.git`
 returned **HTTP 403**. Isolation remains a host-side action: create that empty repo, then run the export commands above.
 
+The microstructure `main` branch also carries `packaging/defi-market-microstructure-mechanism-stress-lab.bundle`, a complete clone of this tree. That file is an export artifact, not a merge. `git clone` it, then `git push` to the new remote.
+
 ## Author
 
 Independent research implementation by Pavanam Thomas (`thomaspavanam@gmail.com`). Not a desk, AUM, CFA, or protocol-employment claim.
