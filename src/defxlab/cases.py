@@ -11,9 +11,11 @@ from defxlab.concentrated import capital_efficiency, swap_in_range_fee_free
 from defxlab.il import values
 from defxlab.lending import solvent_but_liquidatable
 from defxlab.lvr import lvr_sigma_fee_grid, path_lvr_vs_il
+from defxlab.mev import extractable_end_spot_gap
 from defxlab.mix import estimate_weight
 from defxlab.ordering import ordering_gap
 from defxlab.redesign import redesign_table
+from defxlab.ticks import demo_tick_walk
 
 
 def run_all() -> dict:
@@ -44,6 +46,8 @@ def run_all() -> dict:
         "cascade_spot": {k: run_cascade(oracle="spot")[k] for k in ("n_liquidated", "p_end", "amplification", "liquidated")},
         "oracles": compare_oracles(),
         "ordering": ordering_gap(),
+        "mev_accounting": extractable_end_spot_gap(),
+        "ticks": demo_tick_walk(),
         "redesign": redesign_table(),
         "concentrated": {
             **capital_efficiency(10_000.0, 1.0, 0.5, 2.0),

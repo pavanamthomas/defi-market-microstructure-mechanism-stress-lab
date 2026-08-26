@@ -13,24 +13,24 @@ Sister lab issues: https://github.com/pavanamthomas/market-microstructure-execut
 
 ## Packaging
 
-The two public GitHub remotes exist. See [PACKAGING.md](PACKAGING.md). This Origin project is still named `tmp-003f74d86dd2afc8`.
+The two public GitHub remotes exist. See [PACKAGING.md](PACKAGING.md). This Origin project is still named `tmp-003f74d86dd2afc8`. Renaming it is host UI, not a git operation.
 
 ## Mixing weight on a mix we did not plant
 
-`estimate_weight` recovers a planted `w` because ε_mech and ε_ext are constructed in the same function. A cascade path where those two moves are collinear, or a mainnet dump mixed with other flow, is not identified.
+`estimate_weight` recovers a planted `w` because ε_mech and ε_ext are constructed in the same function. `empirics.ols_two_instruments` does not plant `w`; it needs two columns. A CoinGecko path is unidentified (`mix_on_price_only`). Hybrid LVR/cascade on that path still uses a synthetic pool and borrower.
 
 ## LVR: three numbers, none a live backtest
 
-`lvr_proxy` is rebalancer minus LP on a discrete arb path. `continuous_lvr_v0_approx` is n·σ²/8·V0. `continuous_lvr_path_integral` is Σ(σ²/8)V_t. None is a Uniswap fee-tier recommendation. Fees still enter the discrete path as k-growth, not as a closed-form offset.
+`lvr_proxy` is rebalancer minus LP on a discrete arb path. `continuous_lvr_v0_approx` is n·σ²/8·V0. `continuous_lvr_path_integral` is Σ(σ²/8)V_t. `lvr_on_external_path` is the discrete proxy on a public *price series* with a synthetic pool. None is a Uniswap fee-tier recommendation. The Graph hosted subgraph is dead here (recorded UNAVAILABLE).
 
 ## Concentrated liquidity stops at the band edge
 
-An in-range fee-free swap that would leave (pa, pb) is refused. There is no tick crossing, no fee growth inside L, no NFT.
+`swap_in_range_fee_free` still refuses to leave (pa, pb). `ticks.py` is a fee-free tick walk with `liquidity_net`. There is still no NFT, packed bitmap, protocol fee, or factory.
 
 ## Queue / message tape
 
-Not this repository. The execution-stress lab’s FIFO queue is a different tree. Do not import it.
+Not this repository. FI-2010 lives on the execution-stress lab as an optional loader. Do not import `mmxlab`.
 
 ## Sequencer, OEV, bad-debt haircut
 
-Ordering is a two-sequence diagram. Oracle-extractable value is named in an assessment distractor, not simulated. Insolvency socialisation is absent.
+`extractable_end_spot_gap` re-labels the two-sequence toy (`live_mempool=False`, `extractor=False`). It is not a sandwich. Insolvency socialisation is absent.

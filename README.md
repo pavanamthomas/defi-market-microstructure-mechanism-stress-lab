@@ -41,12 +41,13 @@ python -m defxlab cases
 python -m defxlab validate-assessment
 python scripts/challenge_twap.py
 python examples/finite_sale.py
+python -m defxlab empirics   # optional: CoinGecko path on a synthetic pool; Graph recorded unavailable
 ```
 
-No RPC. No keys. Seed 7.
+No RPC. No keys. Seed 7. Empirics are optional and tagged; they do not replace the flagship synthetic cases and they are not a 30% “real data” mix.
 
 ## Limits
 
-A swap is this `Pool`, not Uniswap. In-range v3 swaps are virtual-reserve algebra inside one band, not a production NFT or tick bitmap. LVR has a discrete rebalancer-minus-LP proxy, an n·σ²/8·V0 freeze, and a Σ(σ²/8)V_t Riemann sum; none is a live Uniswap backtest. The mixing-weight OLS recovers a **planted** weight on synthetic instruments. Liquidations are toy transfers. Ordering experiments are a sequencer diagram, not MEV extraction. The LOB comparison is a written analogy; this package does not import the execution-stress lab.
+A swap is this `Pool`, not Uniswap. `swap_in_range_fee_free` still refuses to leave one band. `ticks.py` is a fee-free tick walk, not a production NFT, bitmap, or factory. LVR has a discrete rebalancer-minus-LP proxy, an n·σ²/8·V0 freeze, a Σ(σ²/8)V_t Riemann sum, and a hybrid on a public *price series*; none is a live Uniswap backtest. The mixing-weight OLS recovers a **planted** weight on synthetic instruments; a CoinGecko series alone is unidentified. Liquidations are toy transfers. `extractable_end_spot_gap` is a sequencer diagram (`extractor=False`), not MEV extraction. The LOB comparison is a written analogy; this package does not import the execution-stress lab.
 
-This Origin environment has one git URL. DeFi lives on an orphan branch until it is copied into a repository named `defi-market-microstructure-mechanism-stress-lab`. See [PACKAGING.md](PACKAGING.md).
+Public GitHub remotes exist; this Origin clone is still named `tmp-003f74d86dd2afc8` (host UI rename). See [PACKAGING.md](PACKAGING.md).

@@ -14,6 +14,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("cases")
     sub.add_parser("validate-assessment")
     sub.add_parser("challenge-twap")
+    sub.add_parser("empirics", help="Public ETH path on a synthetic pool; Graph recorded unavailable")
     args = p.parse_args(argv)
     if args.cmd == "cases":
         from defxlab.cases import write_reports
@@ -35,6 +36,19 @@ def main(argv: list[str] | None = None) -> int:
         print("BEFORE RUNNING: raise TWAP window 5 → 15 on a persistent crash.")
         print("Predict: lag up, brief-dip liquidations down, crash amplification ?")
         print(json.dumps(compare_oracles(), indent=2, default=str)[:2000])
+        return 0
+    if args.cmd == "empirics":
+        from defxlab.empirics import try_fetch_bundle
+
+        bundle = try_fetch_bundle(days=1)
+        dest = ROOT / "reports" / "empirics_live.json"
+        dest.write_text(json.dumps(bundle, indent=2, default=str) + "\n")
+        print(
+            json.dumps(
+                {"wrote": str(dest), "ok": bundle.get("ok"), "failed": bundle.get("failed")},
+                indent=2,
+            )
+        )
         return 0
     return 2
 

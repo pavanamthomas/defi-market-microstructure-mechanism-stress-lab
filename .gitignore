@@ -12,3 +12,5 @@ dist/
 build/
 *.egg-info/
 reports/*.png
+reports/empirics_live.json
+data/

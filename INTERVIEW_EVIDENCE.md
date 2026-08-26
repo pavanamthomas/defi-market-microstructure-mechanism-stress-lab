@@ -12,11 +12,11 @@ A delayed oracle liquidated *less* on a brief dip because it was stale — the s
 
 ## REAL-DATA RESULT
 
-None. Pool paths, HF, and LVR numbers are STRUCTURAL_SYNTHETIC. No Graph/Aave/CoinGecko empirics in this tree. See [DATA_POLICY.md](DATA_POLICY.md).
+Optional, not flagship. CoinGecko ETH/USD is REAL_DERIVED. LVR and cascade on that series are HYBRID (synthetic `Pool` / `Position`). Mix on the series is unidentified. The Graph hosted Uniswap/Aave subgraphs are UNAVAILABLE from this environment (not faked). See [DATA_POLICY.md](DATA_POLICY.md).
 
 ## SYNTHETIC IDENTIFICATION
 
-xy=k at f=0; k growth at f>0; IL vs hold vs V0; HF vs equity; cascade extra dump when seized X hits this pool; planted mix w; in-range virtual-reserve swap refused at the band edge.
+xy=k at f=0; k growth at f>0; IL vs hold vs V0; HF vs equity; cascade extra dump when seized X hits this pool; planted mix w; in-range virtual-reserve swap refused at the band edge; fee-free tick walk; end-spot gap with `extractor=False`.
 
 ## OBSERVATIONAL EQUIVALENCE
 

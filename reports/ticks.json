@@ -1,0 +1,24 @@
+{
+  "kind": "STRUCTURAL_SYNTHETIC",
+  "spacing": 10,
+  "start_tick": 0,
+  "p0": 1.0005001625350054,
+  "small_swap": {
+    "dx": 0.6249687390641157,
+    "p0": 1.0005001625350054,
+    "p1": 1.0003750867280075,
+    "L": 10000.0,
+    "crossed": []
+  },
+  "crossing_swap": {
+    "dx": 3.4998749562564626,
+    "p0": 1.0005001625350054,
+    "p1": 0.9998333541643522,
+    "L": 12000.0,
+    "current_tick": -10,
+    "crossed": [
+      0
+    ]
+  },
+  "not": "a Uniswap v3 NFT, tick bitmap, or factory"
+}

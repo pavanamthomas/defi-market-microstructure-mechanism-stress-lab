@@ -359,6 +359,42 @@
     "end_price_differs": true,
     "licensed_sentence": "Both orderings are valid in this toy sequencer. Intermediate liquidation size depends on whether arb moved the oracle-spot first. k accounting still holds per swap. This is not a sandwich on a live AMM."
   },
+  "mev_accounting": {
+    "end_spot_gap": 0.08022190930325501,
+    "arb_then_liq_p_end": 0.6197780906967449,
+    "liq_then_arb_p_end": 0.7,
+    "end_price_differs": true,
+    "live_mempool": false,
+    "extractor": false,
+    "sandwich": false,
+    "kind": "STRUCTURAL_SYNTHETIC",
+    "licensed_sentence": "Both orderings are valid in this toy sequencer. Intermediate liquidation size depends on whether arb moved the oracle-spot first. k accounting still holds per swap. This is not a sandwich on a live AMM.",
+    "not": "a sandwich, backrun, private-relay searcher, or live-wallet interaction. No mempool is read. No transaction is signed."
+  },
+  "ticks": {
+    "kind": "STRUCTURAL_SYNTHETIC",
+    "spacing": 10,
+    "start_tick": 0,
+    "p0": 1.0005001625350054,
+    "small_swap": {
+      "dx": 0.6249687390641157,
+      "p0": 1.0005001625350054,
+      "p1": 1.0003750867280075,
+      "L": 10000.0,
+      "crossed": []
+    },
+    "crossing_swap": {
+      "dx": 3.4998749562564626,
+      "p0": 1.0005001625350054,
+      "p1": 0.9998333541643522,
+      "L": 12000.0,
+      "current_tick": -10,
+      "crossed": [
+        0
+      ]
+    },
+    "not": "a Uniswap v3 NFT, tick bitmap, or factory"
+  },
   "redesign": {
     "variants": {
       "baseline": {
