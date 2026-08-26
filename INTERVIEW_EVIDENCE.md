@@ -12,7 +12,7 @@ A delayed oracle liquidated *less* on a brief dip because it was stale — the s
 
 ## REAL-DATA RESULT
 
-Optional, not flagship. CoinGecko ETH/USD is REAL_DERIVED. USDC/WETH 0.05% `eth_call` (slot0, in-range L, one tickBitmap word) is REAL. LVR on that snapshot is HYBRID. Mix on a CEX series is unidentified. Graph hosted Uniswap/Aave subgraphs are UNAVAILABLE (not faked). `paper_arb_pnl_usdc` has `extractor=False`. See [DATA_POLICY.md](DATA_POLICY.md).
+Optional, not flagship. CoinGecko ETH/USD is REAL_DERIVED. USDC/WETH 0.05% `eth_call` (slot0, in-range L, nearby `ticks()`) is REAL. `observed_book_swap` walks that `liquidityNet`. Mix on a CEX series is unidentified. Graph hosted Uniswap/Aave subgraphs are UNAVAILABLE (not faked). `paper_arb_pnl_usdc` has `extractor=False`. See [DATA_POLICY.md](DATA_POLICY.md).
 
 ## SYNTHETIC IDENTIFICATION
 
