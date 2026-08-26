@@ -1,0 +1,64 @@
+repository: defi-market-microstructure-mechanism-stress-lab
+domain: Tokenomics & Decentralized Finance
+revision_notes: 'magnet coverage: 1 Medium + 1 Hard + ≥2 Expert'
+id: DF-B4
+difficulty: Expert
+subdomain: impermanent loss
+learning_objective: IL can be negative while LP Y-value exceeds V0.
+stem: 'Fee-free CPMM, p0=1, V0=200, r=2. IL versus the static hold is about −5.72%. V_lp is
+  about 283, which is above V0=200 and below the hold at 300. A student says IL<0 means the
+  LP lost money. Which is licensed?
+
+  '
+options:
+  A: IL<0 is an absolute cash loss of 5.72% of V0.
+  B: IL is a gap versus hold, not versus V0. V_lp can exceed V0 while still losing to the
+    hold. Rejected V3 is the cash-loss stem.
+  C: V_lp>V0 proves IL=0.
+  D: Switch numeraire and IL becomes a fee.
+  E: LVR proxy is this −5.72%.
+  F: HF<1 is the same statement.
+  G: Import Kyle product 1/2.
+  H: 4-decimal −0.0572 licenses a live LP P&L.
+  I: Fees are already in this IL formula.
+  J: Always average IL and V_lp−V0.
+correct_option: B
+solution_summary: Relative vs absolute. V_lp>V0 does not cancel IL vs hold.
+derivation: il.py r=2; reports. rejected_assessment_items/V3_il_as_cash_loss.md.
+assumptions:
+- Y numeraire
+- f=0
+- static hold of initial x,y
+distractor_rationales:
+  A: Rejected V3.
+  C: Different benchmarks.
+  D: Restem if numeraire changes.
+  E: LVR is rebalancer vs LP.
+  F: Wrong module.
+  G: Wrong lab.
+  H: Rounding slogan.
+  I: Fee-free formula.
+  J: Averaging hides the split.
+misconception_tags:
+  A: IL_VS_ABSOLUTE_LOSS
+  C: WRONG_BENCHMARK
+  D: WRONG_DENOMINATOR
+  E: IL_VS_LVR
+  F: LIQUIDITY_VS_SOLVENCY
+  G: CATEGORY_ERROR
+  H: APPROXIMATION_OUTSIDE_RANGE
+  I: VIOLATED_ASSUMPTION
+  J: WRONG_BENCHMARK
+difficulty_rationale: Second Expert on magnet B.
+uniqueness_audit: DF-B3 keys IL(r)=IL(1/r). This stem keys V_lp vs V0 vs hold. If r=1, IL=0
+  and restem.
+references:
+- Uniswap v2 docs on IL as a hold gap (citation, not a live position).
+- reports/
+verification:
+  primary: tests/test_il.py
+  invariant: IL(r=1)=0
+  independent: V_lp>V0 and IL<0 at r=2
+option_flip_map:
+  current: B
+  if_r_1: IL=0; restem

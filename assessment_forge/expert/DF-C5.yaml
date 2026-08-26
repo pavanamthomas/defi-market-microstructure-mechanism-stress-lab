@@ -1,0 +1,66 @@
+repository: defi-market-microstructure-mechanism-stress-lab
+domain: Tokenomics & Decentralized Finance
+revision_notes: 'magnet coverage: 1 Medium + 1 Hard + ≥2 Expert'
+id: DF-C5
+difficulty: Expert
+subdomain: liquidation vs solvency
+learning_objective: Positive equity plus HF<1 is the solvent-liquidatable split, not a bug
+  in k.
+stem: 'Collateral 120 X, debt 100 Y, threshold 0.8, p=1. Equity=20, HF=0.96. A reviewer says
+  xy=k on the pool is violated because a solvent account cannot be liquidatable, so the engine
+  must be wrong. Which is licensed?
+
+  '
+options:
+  A: 'Reject the engine: solvent accounts cannot be liquidatable.'
+  B: Protocol eligibility is HF<1. Economic solvency is equity>0. Threshold 0.8 splits them.
+    k is a pool identity, not a lending identity.
+  C: Set threshold=1 and keep this stem’s key.
+  D: Equity 20 is already the close factor.
+  E: This is Uniswap v3 range exit.
+  F: Import mmxlab dealer I as HF.
+  G: TWAP=1 flips insolvency.
+  H: 4-decimal 0.9600 licenses Aave deployment.
+  I: IL<0 is the same split.
+  J: Always liquidate when equity>0.
+correct_option: B
+solution_summary: Two predicates. DF-C1 is Medium facts; this stem keys the false ‘k is broken’
+  review.
+derivation: HF=(120*1*0.8)/100=0.96. equity=20. examples/solvent_liquidatable.py.
+assumptions:
+- threshold 0.8
+- p=1
+- no bad-debt haircut
+distractor_rationales:
+  A: The split the magnet exists to show.
+  C: 'DF-C3: threshold 1 removes the split; restem.'
+  D: Close factor is a different lever.
+  E: Wrong module.
+  F: Do not import mmxlab.
+  G: Spot is 1; TWAP not required.
+  H: Not a deployment.
+  I: Wrong object.
+  J: Opposite of the protocol rule.
+misconception_tags:
+  A: LIQUIDATION_VS_INSOLVENCY
+  C: VIOLATED_ASSUMPTION
+  D: WRONG_DENOMINATOR
+  E: CATEGORY_ERROR
+  F: CATEGORY_ERROR
+  G: SPOT_VS_TWAP
+  H: VIOLATED_ASSUMPTION
+  I: IL_VS_ABSOLUTE_LOSS
+  J: VIOLATED_ASSUMPTION
+difficulty_rationale: Second Expert on solvent-but-liquidatable.
+uniqueness_audit: DF-C3 keys threshold=1. This stem keeps 0.8 and attacks k. If threshold=1,
+  restem.
+references:
+- examples/solvent_liquidatable.py
+- MODEL_ASSUMPTIONS.md
+verification:
+  primary: examples/solvent_liquidatable.py
+  invariant: tests/test_il_lvr_lending.py
+  independent: HF 0.96, equity 20
+option_flip_map:
+  current: B
+  if_threshold_1: that is DF-C3

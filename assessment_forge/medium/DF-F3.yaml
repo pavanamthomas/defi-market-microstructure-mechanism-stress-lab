@@ -1,0 +1,62 @@
+repository: defi-market-microstructure-mechanism-stress-lab
+domain: Tokenomics & Decentralized Finance
+revision_notes: 'magnet coverage: 1 Medium + 1 Hard + ≥2 Expert'
+id: DF-F3
+difficulty: Medium
+subdomain: arbitrage
+learning_objective: Arb can pin the spot to p_ext while transferring from LPs.
+stem: 'External price jumps. Fee-free pool is stale. Arb trades until p=p_ext. Post-arb, the
+  spot matches the external price and the LP is off the hold path. Which is licensed?
+
+  '
+options:
+  A: Price discovery and LP payoff must move together.
+  B: Arb can improve spot alignment and still impose LP adverse-selection cost versus hold.
+    Do not equate welfare with one participant.
+  C: If spot matches p_ext, LVR is zero.
+  D: This is a sandwich tutorial.
+  E: k must break for arb to exist.
+  F: HF<1 is the arb.
+  G: Import mmxlab OFI as the arb.
+  H: 4-decimal p=p_ext licenses IL=0.
+  I: TWAP forbids arb.
+  J: Always set f so arb cannot occur.
+correct_option: B
+solution_summary: Efficiency vs LP transfer. Magnet 3 at Medium.
+derivation: lvr path with arb pin; docs on arb vs LP.
+assumptions:
+- f=0
+- arb to p_ext
+- not live MEV
+distractor_rationales:
+  A: The magnet.
+  C: Pinning is when LVR is realized on the discrete path.
+  D: Disclaimer.
+  E: Each swap conserves k.
+  F: Wrong module.
+  G: Do not import mmxlab.
+  H: Spot match is not IL=0.
+  I: Oracle ≠ pool swap.
+  J: Policy slogan.
+misconception_tags:
+  A: PARTIAL_VS_GENERAL_EQUILIBRIUM
+  C: IL_VS_LVR
+  D: VIOLATED_ASSUMPTION
+  E: VIOLATED_ASSUMPTION
+  F: CATEGORY_ERROR
+  G: CATEGORY_ERROR
+  H: APPROXIMATION_OUTSIDE_RANGE
+  I: SPOT_VS_TWAP
+  J: VIOLATED_ASSUMPTION
+difficulty_rationale: Medium arb/LP split. Expert uniqueness lives on LVR grid DF-D3.
+uniqueness_audit: If f>0 and arb does not pin, restem.
+references:
+- Milionis et al. on LVR (citation, not this backtest).
+- docs/LOB_VS_AMM_LIQUIDITY_SUPPLY.md
+verification:
+  primary: tests/test_il_lvr_lending.py
+  invariant: k conserved on fee-free arb swap
+  independent: spot equals p_ext after arb in the discrete path
+option_flip_map:
+  current: B
+  if_no_arb: stale curve remains; restem

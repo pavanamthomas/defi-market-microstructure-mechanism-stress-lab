@@ -1,0 +1,64 @@
+repository: defi-market-microstructure-mechanism-stress-lab
+domain: Tokenomics & Decentralized Finance
+revision_notes: 'magnet coverage: 1 Medium + 1 Hard + ≥2 Expert'
+id: DF-E4
+difficulty: Expert
+subdomain: liquidation feedback
+learning_objective: n_liq_events can tie across levers; rank extra_dump / p_end instead of
+  retuning the shock.
+stem: 'redesign_table on this shock reports n_liq_events=5 for every lever. extra_dump and
+  p_end still move. A reviewer wants to steepen the shock until the event counts separate
+  so the table ‘looks like a cascade ranking.’ Which is licensed?
+
+  '
+options:
+  A: Retune the shock until n_liq_events disagrees.
+  B: Leave the shock. Rank p_end and extra_dump = p_after_shock − p_end. Tied counts are a
+    result, not a defect to be edited away.
+  C: Tied counts prove there is no feedback.
+  D: Average the levers into one safety score.
+  E: This licenses a live close-factor recommendation.
+  F: Import Kyle λ as the rank.
+  G: TWAP window is the only lever that can be ranked.
+  H: 4-decimal n_liq=5.000 licenses discarding p_end.
+  I: HF<1 is undefined if counts tie.
+  J: Always add a tenth lever after seeing the ties.
+correct_option: B
+solution_summary: Do not retune the DGP to un-tie counts. DF-H1 is the ranking object.
+derivation: redesign_table; FLAGSHIP §13. FAILURES_AND_CORRECTIONS.md.
+assumptions:
+- this shock frozen
+- not a production optimizer
+distractor_rationales:
+  A: Specification fishing.
+  C: Price path still moves.
+  D: Same error as MM-B3 averaging.
+  E: MODEL-IMPLIED only.
+  F: Wrong lab.
+  G: Oracle is one lever, not the only rank.
+  H: Rounding slogan.
+  I: HF still defined.
+  J: Selection after seeing ties.
+misconception_tags:
+  A: VIOLATED_ASSUMPTION
+  C: WRONG_INFORMATION_SET
+  D: WRONG_BENCHMARK
+  E: VIOLATED_ASSUMPTION
+  F: CATEGORY_ERROR
+  G: SPOT_VS_TWAP
+  H: APPROXIMATION_OUTSIDE_RANGE
+  I: LIQUIDATION_VS_INSOLVENCY
+  J: VIOLATED_ASSUMPTION
+difficulty_rationale: Second Expert on cascade / redesign.
+uniqueness_audit: DF-C4 keys hold-vs-sale. DF-H1 is Hard ranking. This stem keys shock-retuning.
+  If a different shock already splits counts, restem rather than dual-key A.
+references:
+- FLAGSHIP_LIQUIDATION_FEEDBACK_CASE.md
+- FAILURES_AND_CORRECTIONS.md
+verification:
+  primary: tests/test_cascade.py
+  invariant: do not retune shock in cases.py
+  independent: n_liq_events can all be 5
+option_flip_map:
+  current: B
+  if_shock_chosen_to_split_counts: reject the design; do not key A

@@ -1,0 +1,63 @@
+repository: defi-market-microstructure-mechanism-stress-lab
+domain: Tokenomics & Decentralized Finance
+revision_notes: 'magnet coverage: 1 Medium + 1 Hard + ≥2 Expert'
+id: DF-E3
+difficulty: Hard
+subdomain: liquidation feedback
+learning_objective: Selling seized X into the same pool can push p below the external arb
+  mark.
+stem: 'Spot cascade: arb to p_ext=0.55, then liquidations sell seized X into this pool. p_end
+  ≈ 0.527. Which is licensed?
+
+  '
+options:
+  A: p_end cannot be below p_ext because arb already pinned the curve.
+  B: The extra dump is the endogenous sale into xy=k after the arb. p_end can sit below the
+    arb mark.
+  C: k broke.
+  D: 0.527 is a second oracle print.
+  E: This is a live sandwich recipe.
+  F: TWAP must equal 0.527.
+  G: Import mmxlab walk as the dump.
+  H: 4-decimal 0.5500 licenses p_end=0.55.
+  I: IL equals 0.023.
+  J: n_liq_events must be 0 if p_end<0.55.
+correct_option: B
+solution_summary: Feedback is the extra dump into this AMM. Hard companion to DF-C4.
+derivation: FLAGSHIP_LIQUIDATION_FEEDBACK_CASE.md; reports from cases.
+assumptions:
+- spot oracle
+- seize sold into this pool
+- one collateral
+distractor_rationales:
+  A: Arb pins then the sale moves p again.
+  C: Each swap conserves k at f=0.
+  D: 'DF-C4: hold rerun falsifies that.'
+  E: Lab disclaimer.
+  F: Spot cascade, not TWAP.
+  G: Do not import mmxlab.
+  H: Rounding slogan.
+  I: Wrong object.
+  J: Counts vs price path.
+misconception_tags:
+  A: WRONG_INFORMATION_SET
+  C: VIOLATED_ASSUMPTION
+  D: WRONG_INFORMATION_SET
+  E: VIOLATED_ASSUMPTION
+  F: SPOT_VS_TWAP
+  G: CATEGORY_ERROR
+  H: APPROXIMATION_OUTSIDE_RANGE
+  I: IL_VS_LVR
+  J: WRONG_BENCHMARK
+difficulty_rationale: Hard cascade facts. Expert uniqueness is DF-C4/E4.
+uniqueness_audit: DF-C4 keys the hold falsifier. This stem keys p_end < p_ext. Do not dual-key
+  D.
+references:
+- FLAGSHIP_LIQUIDATION_FEEDBACK_CASE.md
+verification:
+  primary: tests/test_cascade.py
+  invariant: k conserved per swap
+  independent: p_end < 0.55 on the flagship cascade
+option_flip_map:
+  current: B
+  if_seize_held: p_end stays at arb; restem

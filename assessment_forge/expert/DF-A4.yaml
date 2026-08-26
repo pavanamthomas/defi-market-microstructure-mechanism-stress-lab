@@ -1,0 +1,65 @@
+repository: defi-market-microstructure-mechanism-stress-lab
+domain: Tokenomics & Decentralized Finance
+revision_notes: 'magnet coverage: 1 Medium + 1 Hard + ≥2 Expert'
+id: DF-A4
+difficulty: Expert
+subdomain: AMM execution
+learning_objective: Marginal spot and finite-trade average converge only in the infinitesimal
+  limit.
+stem: 'Fee-free pool x=y=10,000, p=y/x=1. Finite sale Δx of X pays Δy = y Δx/(x+Δx). Average
+  execution is Δy/Δx. Marginal spot stays 1 at the start. A student says the two prices are
+  the same object because both equal 1 at Δx=0 in the derivative. Which is licensed?
+
+  '
+options:
+  A: Spot and average execution are the same at every Δx.
+  B: They coincide in the Δx→0 limit. At Δx=2,000 the invariant pays 1,666.67 Y, 20% below
+    naive pΔx. The derivative is not the trade.
+  C: The 20% is a fee; set f=0.20.
+  D: xy=k forbids Δy < Δx.
+  E: Use TWAP as spot and the finite sale becomes exact.
+  F: Kyle λ* is 0.20.
+  G: Import mmxlab IS as Δy.
+  H: 4-decimal p=1.0000 licenses Δy=2,000.
+  I: HF<1 cancelled Y.
+  J: IL equals the 20%.
+correct_option: B
+solution_summary: Limit identity ≠ finite trade. DF-A2 is the 4-decimal tiny-trade defect;
+  this stem keys the 2,000-share gap.
+derivation: Δy=10000*2000/12000=1666.67. Naive 2000. reports/finite_trade.json.
+assumptions:
+- f=0
+- xy=k
+- X is input
+distractor_rationales:
+  A: Only the derivative limit.
+  C: Fee-free pool.
+  D: k conserved; Y out is not Δx.
+  E: Wrong module.
+  F: Wrong lab.
+  G: Do not import mmxlab.
+  H: Rounding slogan / DF-A2.
+  I: Wrong module.
+  J: IL is a hold gap, not this slippage.
+misconception_tags:
+  A: MARGINAL_VS_AVERAGE
+  C: WRONG_BENCHMARK
+  D: VIOLATED_ASSUMPTION
+  E: SPOT_VS_TWAP
+  F: CATEGORY_ERROR
+  G: CATEGORY_ERROR
+  H: APPROXIMATION_OUTSIDE_RANGE
+  I: CATEGORY_ERROR
+  J: IL_VS_ABSOLUTE_LOSS
+difficulty_rationale: Second Expert on magnet A.
+uniqueness_audit: DF-A2 keys tiny-trade rounding. This stem keys Δx=2000. If Δx=0.01, restem.
+references:
+- Angeris and Chitra, Improved price oracles, 2020 (CPMM identities, not this pool).
+- reports/finite_trade.json
+verification:
+  primary: reports/finite_trade.json
+  invariant: tests/test_amm.py
+  independent: 1666.67 vs 2000
+option_flip_map:
+  current: B
+  if_dx_0.01: that is DF-A2

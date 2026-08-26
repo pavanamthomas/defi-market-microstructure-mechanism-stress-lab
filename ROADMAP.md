@@ -31,6 +31,7 @@ Closed items stay in git. Open items are identification problems, not a backlog.
 
 ### Second repository URL
 
-**Question:** Recruiter-visible isolated remote named `defi-market-microstructure-mechanism-stress-lab`.
+**Closed on GitHub.** This tree: https://github.com/pavanamthomas/defi-market-microstructure-mechanism-stress-lab  
+Sister lab: https://github.com/pavanamthomas/market-microstructure-execution-stress-lab  
 
-**Why unresolved:** This environment has one git URL. The tree is an orphan branch. Commands are in [PACKAGING.md](PACKAGING.md).
+Origin is still `tmp-003f74d86dd2afc8` with this DeFi history on orphan `cursor/defi-market-microstructure-mechanism-stress-lab-f77e`. Do not merge into microstructure `main`.

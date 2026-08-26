@@ -6,4 +6,7 @@ Still thinner than a production protocol: TWAP is not uniformly worse on the per
 
 No live chain. No import of the LOB lab.
 
+Public GitHub: https://github.com/pavanamthomas/defi-market-microstructure-mechanism-stress-lab  
+Sister lab: https://github.com/pavanamthomas/market-microstructure-execution-stress-lab  
+
 Author: independent research implementation by Pavanam Thomas.

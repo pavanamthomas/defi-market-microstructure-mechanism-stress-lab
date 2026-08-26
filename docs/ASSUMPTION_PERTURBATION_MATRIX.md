@@ -16,3 +16,4 @@
 | in-range Δx=50 | Δx=8000 | swap refused | band edge | DF-F2 |
 | rank n_liq | rank extra_dump | counts tie, p still moves | redesign_table | DF-H1 |
 | V0 freeze | Σ(σ²/8)V_t | two continuous numbers | path integral | DF-D2 |
+| n_liq_events | extra_dump / p_end | counts tie | do not retune shock | DF-E4 |

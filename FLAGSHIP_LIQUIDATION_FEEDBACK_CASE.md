@@ -54,3 +54,20 @@ What would falsify feedback? Stop selling seized X into this AMM.
 ## Before you run
 
 Predict whether p_end is below the external arb price after the first liquidation. Then `python -m defxlab cases`.
+
+## Mini-paper map
+
+The protocol asked for twenty-one slots. They live in named files, not as empty headings here.
+
+| Slot | Where |
+| --- | --- |
+| Research question / motivation | opening sections above |
+| Formal model / assumptions | `src/defxlab/amm.py`, `lending.py`, `cascade.py`; [MODEL_ASSUMPTIONS.md](MODEL_ASSUMPTIONS.md) |
+| Data | STRUCTURAL_SYNTHETIC, [DATA_POLICY.md](DATA_POLICY.md) |
+| Identification limits | [ISSUES.md](ISSUES.md) |
+| Main results | p_end after dump; brief-dip oracle ranking |
+| Competing mechanism | [docs/SAME_OBSERVABLE_DIFFERENT_MECHANISM.md](docs/SAME_OBSERVABLE_DIFFERENT_MECHANISM.md) |
+| Falsification | seize-and-hold; [docs/WHAT_WOULD_FALSIFY_THIS.md](docs/WHAT_WOULD_FALSIFY_THIS.md) |
+| Counterfactual | `redesign_table()` |
+| Assessment / verification | DF-C4, DF-E3, DF-E4; `rejected_assessment_items/` |
+| Recruiter | [RECRUITER_GAUNTLET.md](RECRUITER_GAUNTLET.md) |
