@@ -21,11 +21,11 @@ are never mixed silently.
 ## What this environment could not reach (not faked)
 
 - The Graph hosted Uniswap v3 / Aave subgraphs: hosted service unreachable
-- Origin rename of `tmp-003f74d86dd2afc8`: host UI, not git. Public names are the two GitHub remotes.
+- Origin rename of `tmp-003f74d86dd2afc8`: **no Origin REST route**. `PATCH /v1/origin/repos/...` returns 404. A token cannot rename it. Dashboard only. Do not paste tokens into chat.. Public names are the two GitHub remotes.
 
 ## Observed mainnet pool
 
-`observed.fetch_usdc_weth_005` is a read-only `eth_call` (slot0, liquidity, fee, spacing, one tickBitmap word) against public RPCs. Virtual ETH/USDC reserves come from in-range L. `lvr_on_observed_pool` arbs a CPMM of those reserves along a CEX path. That is not the pool’s NFT manager or a swap we sent.
+`observed.fetch_usdc_weth_005` is a read-only `eth_call` (slot0, liquidity, fee, spacing, one tickBitmap word) against public RPCs. `fetch_nearby_liquidity_nets` reads `ticks()` for initialized ticks at or below the current tick. `swap_on_observed_book` sells token0 through that `liquidityNet`. That is their nearby book, not a CPMM we planted. It is still not a signed swap or the full factory map.
 
 ## Mix / LVR / cascade on a path we did not plant
 

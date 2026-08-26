@@ -20,7 +20,8 @@ from defxlab.amm import Pool
 from defxlab.lending import Position
 from defxlab.lvr import _arb_to, rebalanced_value
 from defxlab.mev import paper_arb_pnl_usdc
-from defxlab.observed import fetch_usdc_weth_005
+from defxlab.observed import fetch_nearby_liquidity_nets, fetch_usdc_weth_005
+from defxlab.ticks import TickPool, sqrt_price_from_tick
 
 COINGECKO_ETH_CHART = (
     "https://api.coingecko.com/api/v3/coins/ethereum/market_chart"
@@ -155,6 +156,51 @@ def lvr_on_observed_pool(prices, snapshot: dict) -> dict:
     }
 
 
+def swap_on_observed_book(snapshot: dict, liquidity_net: dict, *, fee_pips: int | None = None) -> dict:
+    """Sell token0 through nearby on-chain liquidityNet. Not a signed swap."""
+    ln = {int(k): float(v) for k, v in liquidity_net.items()}
+    fee = snapshot.get("fee_pips", 0) if fee_pips is None else fee_pips
+    pool = TickPool.from_slot0(
+        float(snapshot["liquidity"]),
+        int(snapshot["tick"]),
+        int(snapshot["tick_spacing"]),
+        ln,
+        sqrt_price_x96=int(snapshot["sqrt_price_x96"]) if snapshot.get("sqrt_price_x96") is not None else None,
+    )
+    L0 = pool.L
+    nxt = pool._next_initialized_le(pool.current_tick)
+    if nxt is None:
+        return {
+            "kind": "HYBRID",
+            "pool_kind": "REAL_NEARBY_TICK_MAP",
+            "crossed": [],
+            "reason": "no initialized tick at or below current",
+            "planted": False,
+        }
+    sqrt_t = sqrt_price_from_tick(nxt)
+    xv = pool.L / pool.sqrt_p
+    if pool.sqrt_p <= sqrt_t + 1e-18:
+        dx = max(abs(xv) * 1e-12, 1.0)
+    else:
+        dx = max(pool.L / sqrt_t - xv, 0.0) * 1.01 + 1.0
+    out = pool.sell_x(dx, fee_pips=int(fee))
+    return {
+        "kind": "HYBRID",
+        "pool_kind": "REAL_NEARBY_TICK_MAP",
+        "pool": snapshot.get("pool"),
+        "block": snapshot.get("block"),
+        "dx_token0_raw": float(dx),
+        "dx_usdc": float(dx) / 1e6,
+        "L0": float(L0),
+        "L1": float(out["L"]),
+        "crossed": list(out["crossed"]),
+        "fee_pips": int(fee),
+        "fee_paid_usdc": float(out["fee_paid"]) / 1e6,
+        "planted": False,
+        "not": "a signed swap, sandwich, or the full factory tick map",
+    }
+
+
 def cascade_marks_on_external_path(
     prices, *, collateral: float = 120.0, debt: float | None = None
 ) -> dict:
@@ -263,6 +309,14 @@ def try_fetch_bundle(*, days: int = 1) -> dict:
         )
         out["uniswap_v3_usdc_weth_005"] = {k: snap[k] for k in keep if k in snap}
         out["ok"].append("uniswap_v3_eth_call")
+        book = fetch_nearby_liquidity_nets(snap, limit=8)
+        nets = {int(k): float(v) for k, v in book["liquidity_net"].items()}
+        out["uniswap_v3_nearby_ticks"] = {
+            k: book[k]
+            for k in ("kind", "source", "pool", "block", "n", "ticks", "planted", "not")
+            if k in book
+        }
+        out["observed_book_swap"] = swap_on_observed_book(snap, nets)
         if path is not None:
             out["lvr_observed_pool"] = lvr_on_observed_pool(path, snap)
             out["paper_arb"] = paper_arb_pnl_usdc(snap["x_eth"], snap["y_usdc"], path[-1])
@@ -271,9 +325,9 @@ def try_fetch_bundle(*, days: int = 1) -> dict:
     out["graph_uniswap_v3"] = probe_hosted_subgraph(GRAPH_UNISWAP_V3)
     out["graph_aave"] = probe_hosted_subgraph(GRAPH_AAVE_V3)
     out["note"] = (
-        "Observed pool is USDC/WETH 0.05% via eth_call (virtual reserves from "
-        "in-range L). LVR/cascade still arb a CPMM of those reserves along a "
-        "CEX path — not the pool's tick map. Mix stays unidentified. Graph "
+        "Observed pool is USDC/WETH 0.05% via eth_call (slot0, in-range L, nearby "
+        "ticks()). observed_book_swap walks that liquidityNet. LVR still arbs a "
+        "CPMM of virtual reserves along a CEX path. Mix stays unidentified. Graph "
         "hosted subgraphs remain UNAVAILABLE. Flagship reports/ are STRUCTURAL_SYNTHETIC. "
         "paper_arb has extractor=False; no transaction is signed."
     )

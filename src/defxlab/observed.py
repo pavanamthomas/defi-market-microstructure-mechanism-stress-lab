@@ -29,6 +29,7 @@ SEL_FEE = "0xddca3f43"
 SEL_TOKEN0 = "0x0dfe1681"
 SEL_TOKEN1 = "0xd21220a7"
 SEL_TICK_BITMAP = "0x5339c296"
+SEL_TICKS = "0xf30dba93"
 
 RPC_CANDIDATES = (
     "https://ethereum.publicnode.com",
@@ -148,6 +149,48 @@ def parse_pool_calls(
     return out
 
 
+def encode_int24(tick: int) -> str:
+    v = int(tick)
+    if v < 0:
+        v = (1 << 256) + v
+    return format(v, "064x")
+
+
+def initialized_ticks_in_word(bitmap_value: int, word_pos: int, spacing: int) -> list[int]:
+    out: list[int] = []
+    val = int(bitmap_value)
+    for bit in range(256):
+        if val >> bit & 1:
+            out.append(((int(word_pos) << 8) + bit) * int(spacing))
+    return out
+
+
+def decode_ticks(hexdata: str) -> dict:
+    return {
+        "liquidity_gross": _i256(hexdata, 0),
+        "liquidity_net": _i256(hexdata, 1),
+    }
+
+
+def nearby_initialized_ticks(snapshot: dict, *, limit: int = 16) -> list[int]:
+    """Spacing multiples at or below the current tick, from the observed bitmap word."""
+    spacing = int(snapshot["tick_spacing"])
+    tick = int(snapshot["tick"])
+    ticks = initialized_ticks_in_word(
+        int(snapshot["bitmap_value"]), int(snapshot["bitmap_word"]), spacing
+    )
+    below = [t for t in ticks if t <= tick]
+    below.sort(reverse=True)
+    return below[: int(limit)]
+
+
+def parse_liquidity_nets(tick_hexes: dict[int, str]) -> dict[int, float]:
+    nets: dict[int, float] = {}
+    for t, hx in tick_hexes.items():
+        nets[int(t)] = float(decode_ticks(hx)["liquidity_net"])
+    return nets
+
+
 def _call(url: str, selector: str, extra: str = "") -> str:
     data = selector + extra
     payload = _rpc(url, "eth_call", [{"to": USDC_WETH_005, "data": data}, "latest"])
@@ -155,6 +198,30 @@ def _call(url: str, selector: str, extra: str = "") -> str:
     if not result or result == "0x":
         raise RuntimeError(f"empty eth_call {selector}")
     return result
+
+
+def fetch_nearby_liquidity_nets(
+    snapshot: dict, *, limit: int = 16, rpc: str | None = None
+) -> dict:
+    """eth_call ticks() for initialized ticks at or below the current tick."""
+    url = rpc or snapshot.get("rpc") or RPC_CANDIDATES[0]
+    ticks = nearby_initialized_ticks(snapshot, limit=limit)
+    hexes: dict[int, str] = {}
+    for t in ticks:
+        hexes[t] = _call(url, SEL_TICKS, encode_int24(t))
+    nets = parse_liquidity_nets(hexes)
+    return {
+        "kind": "REAL",
+        "source": "eth_call ticks()",
+        "pool": snapshot.get("pool"),
+        "block": snapshot.get("block"),
+        "n": len(nets),
+        "ticks": ticks,
+        "liquidity_net": {str(k): v for k, v in nets.items()},
+        "planted": False,
+        "not": "the full tick map or a swap we sent",
+        "tick_hexes": {str(k): v for k, v in hexes.items()},
+    }
 
 
 def fetch_usdc_weth_005(*, rpc_urls: tuple[str, ...] = RPC_CANDIDATES) -> dict:

@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from defxlab.empirics import lvr_on_observed_pool
+from defxlab.empirics import lvr_on_observed_pool, swap_on_observed_book
 from defxlab.mev import paper_arb_pnl_usdc
 from defxlab.observed import TOKEN0_USDC, TOKEN1_WETH, parse_pool_calls, usdc_per_eth_from_sqrt_price_x96
 
@@ -70,3 +70,15 @@ def test_paper_arb_is_not_an_extractor() -> None:
     moved = paper_arb_pnl_usdc(s["x_eth"], s["y_usdc"], s["p_usdc_per_eth"] * 0.99)
     assert moved["paper_pnl_usdc"] >= -1e-6
     assert moved["rel_spot_gap"] > 0
+
+
+def test_observed_book_swap_crosses_captured_tick() -> None:
+    s = _snap()
+    spacing = s["tick_spacing"]
+    t0 = (s["tick"] // spacing) * spacing
+    nets = {t0: -1e15, t0 - spacing: 5e14}
+    out = swap_on_observed_book(s, nets, fee_pips=0)
+    assert out["pool_kind"] == "REAL_NEARBY_TICK_MAP"
+    assert out["planted"] is False
+    assert t0 in out["crossed"]
+    assert out["L1"] != out["L0"]

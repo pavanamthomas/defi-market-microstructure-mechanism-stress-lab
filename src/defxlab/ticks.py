@@ -58,6 +58,31 @@ class TickPool:
     fee_growth: float = 0.0
 
     @classmethod
+    def from_slot0(
+        cls,
+        L: float,
+        tick: int,
+        spacing: int,
+        liquidity_net: dict[int, float],
+        *,
+        sqrt_price_x96: int | None = None,
+    ) -> "TickPool":
+        """Build from an observed slot0. sqrt is Uniswap raw or 1.0001^(tick/2)."""
+        if L <= 0:
+            raise ValueError("L>0")
+        if sqrt_price_x96 is not None:
+            sqrt_p = sqrt_price_x96 / (2**96)
+        else:
+            sqrt_p = sqrt_price_from_tick(tick)
+        return cls(
+            L=float(L),
+            sqrt_p=float(sqrt_p),
+            spacing=int(spacing),
+            current_tick=int(tick),
+            liquidity_net=dict(liquidity_net),
+        )
+
+    @classmethod
     def at_price(
         cls,
         L: float,

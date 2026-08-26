@@ -102,3 +102,6 @@ def test_live_bundle_does_not_crash() -> None:
         assert snap["pool"].endswith("88e6a0c2ddd26feeb64f039a2c41296fcb3f5640")
         assert bundle["paper_arb"]["extractor"] is False
         assert bundle["lvr_observed_pool"]["pool_kind"] == "REAL_VIRTUAL_RESERVE_SNAPSHOT"
+        assert bundle["observed_book_swap"]["pool_kind"] == "REAL_NEARBY_TICK_MAP"
+        assert bundle["observed_book_swap"]["planted"] is False
+        assert bundle["uniswap_v3_nearby_ticks"]["n"] >= 1
