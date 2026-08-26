@@ -62,10 +62,44 @@ def test_exhausted_L_raises() -> None:
         pool.sell_x(dx)
 
 
+def test_skip_uninitialized_ticks() -> None:
+    spacing = 10
+    tick = 0
+    p = interior_price(tick, spacing)
+    L = 10_000.0
+    lower = -100
+    pool = TickPool.at_price(L, p, spacing, liquidity_net={lower: -2_000.0})
+    xv = L / math.sqrt(p)
+    dx = (L / sqrt_price_from_tick(lower) - xv) + 1.0
+    out = pool.sell_x(dx)
+    assert out["crossed"] == [lower]
+    assert out["L"] == pytest.approx(L + 2_000.0, rel=1e-9)
+    mids = [t for t in range(lower + spacing, tick, spacing)]
+    assert not any(t in out["crossed"] for t in mids)
+
+
+def test_fee_pips_charged_on_input_without_crossing() -> None:
+    spacing = 10
+    tick = 0
+    p = interior_price(tick, spacing)
+    L = 10_000.0
+    xv = L / math.sqrt(p)
+    xv_floor = L / sqrt_price_from_tick(tick)
+    dx = 0.25 * (xv_floor - xv)
+    pool = TickPool.at_price(L, p, spacing)
+    out = pool.sell_x(dx, fee_pips=500)
+    assert out["crossed"] == []
+    assert out["fee_paid"] == pytest.approx(dx * 500 / 1_000_000, rel=1e-12)
+    expected = virtual_p1_no_cross(L, p, dx * (1.0 - 500 / 1_000_000))
+    assert out["p1"] == pytest.approx(expected, rel=1e-9)
+    assert out["fee_growth"] > 0
+
+
 def test_band_edge_refusal_still_lives_next_to_tick_walk() -> None:
     refused = swap_in_range_fee_free(10_000.0, 1.0, 0.5, 2.0, 8_000.0)
     assert not refused["still_in_range"]
     walk = demo_tick_walk()
     assert walk["kind"] == "STRUCTURAL_SYNTHETIC"
     assert walk["crossing_swap"]["crossed"]
+    assert walk["skip_uninitialized"]["crossed"] == [-100]
     assert "NFT" in walk["not"]

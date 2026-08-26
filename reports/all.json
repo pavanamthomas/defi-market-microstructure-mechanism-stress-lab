@@ -393,7 +393,14 @@
         0
       ]
     },
-    "not": "a Uniswap v3 NFT, tick bitmap, or factory"
+    "skip_uninitialized": {
+      "crossed": [
+        -100
+      ],
+      "L": 12000.0,
+      "current_tick": -110
+    },
+    "not": "a Uniswap v3 NFT, factory, or feeGrowthGlobal of a mainnet pool"
   },
   "redesign": {
     "variants": {

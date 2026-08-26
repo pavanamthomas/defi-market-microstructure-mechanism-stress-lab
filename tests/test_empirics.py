@@ -95,3 +95,10 @@ def test_live_bundle_does_not_crash() -> None:
         assert bundle["mix"]["unidentified"] is True
         assert bundle["lvr"]["pool_kind"] == "STRUCTURAL_SYNTHETIC"
         assert bundle["lvr"]["planted_w"] is False
+    if "uniswap_v3_eth_call" in bundle["ok"]:
+        snap = bundle["uniswap_v3_usdc_weth_005"]
+        assert snap["kind"] == "REAL"
+        assert snap["planted"] is False
+        assert snap["pool"].endswith("88e6a0c2ddd26feeb64f039a2c41296fcb3f5640")
+        assert bundle["paper_arb"]["extractor"] is False
+        assert bundle["lvr_observed_pool"]["pool_kind"] == "REAL_VIRTUAL_RESERVE_SNAPSHOT"

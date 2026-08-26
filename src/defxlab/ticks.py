@@ -5,9 +5,10 @@ Crossing an initialized tick changes L by that tick's liquidity_net
 (the Uniswap convention: liquidity_net is the change in L when price
 crosses the tick *upward*). Going down, L -= liquidity_net[tick].
 
-There is no tick bitmap packed word, no NFT, no protocol fee, no factory.
-`swap_in_range_fee_free` still refuses to exit a single band; this module
-is the missing split-across-ticks step.
+Uninitialized ticks are skipped: the bound is the next initialized tick,
+not every spacing step. Optional `fee_pips` charges the Uniswap pip fee
+on input in each step. There is still no NFT, factory, or protocol fee split.
+`swap_in_range_fee_free` still refuses to exit a single band.
 """
 
 from __future__ import annotations
@@ -16,6 +17,7 @@ import math
 from dataclasses import dataclass, field
 
 TICK_BASE = 1.0001
+FEE_DENOM = 1_000_000
 
 
 def sqrt_price_from_tick(tick: int) -> float:
@@ -53,6 +55,7 @@ class TickPool:
     spacing: int
     current_tick: int
     liquidity_net: dict[int, float] = field(default_factory=dict)
+    fee_growth: float = 0.0
 
     @classmethod
     def at_price(
@@ -78,33 +81,60 @@ class TickPool:
     def p(self) -> float:
         return self.sqrt_p * self.sqrt_p
 
-    def sell_x(self, dx: float) -> dict:
-        """Sell X (token0). Price falls. May cross ticks downward."""
+    def _next_initialized_le(self, tick: int) -> int | None:
+        cands = [t for t in self.liquidity_net if t <= tick]
+        return max(cands) if cands else None
+
+    def sell_x(self, dx: float, *, fee_pips: int = 0) -> dict:
+        """Sell X (token0). Price falls. Skips uninitialized ticks."""
         if dx <= 0:
             raise ValueError("dx must be positive")
+        if not 0 <= fee_pips < FEE_DENOM:
+            raise ValueError("fee_pips in [0, 1e6)")
         remaining = float(dx)
         crossed: list[int] = []
+        fee_paid = 0.0
         p0 = self.p
         steps = 0
         while remaining > 1e-15 and steps < 10_000:
             steps += 1
-            sqrt_lower = sqrt_price_from_tick(self.current_tick)
-            if self.sqrt_p <= sqrt_lower + 1e-18:
-                crossed.append(self.current_tick)
-                self._cross_down()
+            nxt = self._next_initialized_le(self.current_tick)
+            if nxt is None:
+                used_net, fee = self._take_fee(remaining, fee_pips)
+                xv = self.L / self.sqrt_p
+                self.sqrt_p = self.L / (xv + used_net)
+                self.current_tick = tick_from_sqrt_price(self.sqrt_p, self.spacing)
+                remaining = 0.0
+                fee_paid += fee
+                if self.L > 0 and fee:
+                    self.fee_growth += fee / self.L
+                break
+            sqrt_target = sqrt_price_from_tick(nxt)
+            if self.sqrt_p <= sqrt_target + 1e-18:
+                crossed.append(nxt)
+                self._cross_down(nxt)
                 continue
             xv = self.L / self.sqrt_p
-            xv_at_lower = self.L / sqrt_lower
-            dx_to_bound = max(0.0, xv_at_lower - xv)
-            if remaining <= dx_to_bound + 1e-15:
-                xv2 = xv + remaining
-                self.sqrt_p = max(self.L / xv2, sqrt_lower)
+            xv_at = self.L / sqrt_target
+            dx_net_to_bound = max(0.0, xv_at - xv)
+            gross_to_bound = dx_net_to_bound / (1.0 - fee_pips / FEE_DENOM) if fee_pips else dx_net_to_bound
+            if remaining <= gross_to_bound + 1e-15:
+                used_net, fee = self._take_fee(remaining, fee_pips)
+                self.sqrt_p = max(self.L / (xv + used_net), sqrt_target)
+                self.current_tick = tick_from_sqrt_price(self.sqrt_p, self.spacing)
                 remaining = 0.0
+                fee_paid += fee
+                if self.L > 0 and fee:
+                    self.fee_growth += fee / self.L
             else:
-                self.sqrt_p = sqrt_lower
-                remaining -= dx_to_bound
-                crossed.append(self.current_tick)
-                self._cross_down()
+                used_net, fee = self._take_fee(gross_to_bound, fee_pips)
+                self.sqrt_p = sqrt_target
+                remaining -= gross_to_bound
+                fee_paid += fee
+                if self.L > 0 and fee:
+                    self.fee_growth += fee / self.L
+                crossed.append(nxt)
+                self._cross_down(nxt)
         if remaining > 1e-9:
             raise ValueError("liquidity exhausted before filling dx")
         return {
@@ -114,11 +144,17 @@ class TickPool:
             "L": self.L,
             "current_tick": self.current_tick,
             "crossed": crossed,
-            "note": "Fee-free tick walk. Not a Uniswap v3 pool NFT.",
+            "fee_pips": fee_pips,
+            "fee_paid": fee_paid,
+            "fee_growth": self.fee_growth,
+            "note": "Tick walk with uninitialized skip. Not a Uniswap v3 pool NFT.",
         }
 
-    def _cross_down(self) -> None:
-        tick = self.current_tick
+    def _take_fee(self, gross: float, fee_pips: int) -> tuple[float, float]:
+        fee = gross * fee_pips / FEE_DENOM
+        return gross - fee, fee
+
+    def _cross_down(self, tick: int) -> None:
         net = float(self.liquidity_net.get(tick, 0.0))
         self.L = self.L - net
         if self.L <= 1e-15:
@@ -133,8 +169,6 @@ def demo_tick_walk() -> dict:
     p = interior_price(tick, spacing)
     L = 10_000.0
     pool = TickPool.at_price(L, p, spacing, liquidity_net={tick: -2_000.0})
-    # Negative net at the current floor tick: crossing down *adds* L
-    # (upper bound of a lower-range position).
     xv = L / math.sqrt(p)
     xv_floor = L / sqrt_price_from_tick(tick)
     dx_small = 0.25 * (xv_floor - xv)
@@ -142,6 +176,8 @@ def demo_tick_walk() -> dict:
     small = no_cross.sell_x(dx_small)
     dx_cross = (xv_floor - xv) + 1.0
     crossed = pool.sell_x(dx_cross)
+    skip_pool = TickPool.at_price(L, p, spacing, liquidity_net={-100: -2_000.0})
+    skipped = skip_pool.sell_x((L / sqrt_price_from_tick(-100) - xv) + 1.0)
     return {
         "kind": "STRUCTURAL_SYNTHETIC",
         "spacing": spacing,
@@ -151,5 +187,8 @@ def demo_tick_walk() -> dict:
         "crossing_swap": {
             k: crossed[k] for k in ("dx", "p0", "p1", "L", "current_tick", "crossed") if k in crossed
         },
-        "not": "a Uniswap v3 NFT, tick bitmap, or factory",
+        "skip_uninitialized": {
+            k: skipped[k] for k in ("crossed", "L", "current_tick") if k in skipped
+        },
+        "not": "a Uniswap v3 NFT, factory, or feeGrowthGlobal of a mainnet pool",
     }

@@ -19,6 +19,8 @@ import numpy as np
 from defxlab.amm import Pool
 from defxlab.lending import Position
 from defxlab.lvr import _arb_to, rebalanced_value
+from defxlab.mev import paper_arb_pnl_usdc
+from defxlab.observed import fetch_usdc_weth_005
 
 COINGECKO_ETH_CHART = (
     "https://api.coingecko.com/api/v3/coins/ethereum/market_chart"
@@ -119,6 +121,40 @@ def lvr_on_external_path(prices, *, x0: float = 10_000.0) -> dict:
     }
 
 
+def lvr_on_observed_pool(prices, snapshot: dict) -> dict:
+    """Discrete LVR proxy starting from an observed virtual-reserve snapshot."""
+    x0 = float(snapshot["x_eth"])
+    y0 = float(snapshot["y_usdc"])
+    p = np.asarray(prices, dtype=float)
+    if p.size < 3:
+        raise ValueError("need a path")
+    pool = Pool(x0, y0, fee=0.0)
+    p_amm = pool.spot
+    lp = [x0 * p_amm + y0]
+    for px in p:
+        _arb_to(pool, float(px))
+        lp.append(pool.x * float(px) + pool.y)
+    lp_a = np.array(lp)
+    reb = rebalanced_value(x0, y0, p)
+    n = min(len(lp_a), len(reb))
+    gap = float(reb[n - 1] - lp_a[n - 1])
+    return {
+        "kind": "HYBRID",
+        "price_kind": "REAL_DERIVED_OR_SUPPLIED",
+        "pool_kind": "REAL_VIRTUAL_RESERVE_SNAPSHOT",
+        "pool": snapshot.get("pool"),
+        "block": snapshot.get("block"),
+        "n": int(p.size),
+        "lvr_proxy_end": gap,
+        "lp_end": float(lp_a[n - 1]),
+        "rebalancer_end": float(reb[n - 1]),
+        "p_amm0": p_amm,
+        "p_end": float(p[-1]),
+        "planted_w": False,
+        "not": "a Uniswap fee-tier backtest or the pool's tick map",
+    }
+
+
 def cascade_marks_on_external_path(
     prices, *, collateral: float = 120.0, debt: float | None = None
 ) -> dict:
@@ -193,6 +229,7 @@ def mix_on_price_only(prices) -> dict:
 
 def try_fetch_bundle(*, days: int = 1) -> dict:
     out: dict = {"ok": [], "failed": []}
+    path: list | None = None
     try:
         eth = fetch_eth_usd(days=days)
         step = max(1, len(eth["price"]) // 80)
@@ -204,11 +241,40 @@ def try_fetch_bundle(*, days: int = 1) -> dict:
         out["ok"].append("coingecko")
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, KeyError, ValueError) as e:
         out["failed"].append({"source": "coingecko", "error": type(e).__name__})
+    try:
+        snap = fetch_usdc_weth_005()
+        keep = (
+            "kind",
+            "source",
+            "pool",
+            "block",
+            "rpc",
+            "fee_pips",
+            "tick_spacing",
+            "tick",
+            "liquidity",
+            "p_usdc_per_eth",
+            "x_eth",
+            "y_usdc",
+            "bitmap_word",
+            "bitmap_bits_set",
+            "not",
+            "planted",
+        )
+        out["uniswap_v3_usdc_weth_005"] = {k: snap[k] for k in keep if k in snap}
+        out["ok"].append("uniswap_v3_eth_call")
+        if path is not None:
+            out["lvr_observed_pool"] = lvr_on_observed_pool(path, snap)
+            out["paper_arb"] = paper_arb_pnl_usdc(snap["x_eth"], snap["y_usdc"], path[-1])
+    except (urllib.error.URLError, TimeoutError, RuntimeError, json.JSONDecodeError, ValueError, KeyError) as e:
+        out["failed"].append({"source": "uniswap_v3_eth_call", "error": type(e).__name__})
     out["graph_uniswap_v3"] = probe_hosted_subgraph(GRAPH_UNISWAP_V3)
     out["graph_aave"] = probe_hosted_subgraph(GRAPH_AAVE_V3)
     out["note"] = (
-        "HYBRID LVR/cascade still uses a synthetic Pool/Position on the public "
-        "path. That is not a mainnet pool we observed. Mix stays unidentified "
-        "without a dump instrument. Flagship reports/ remain STRUCTURAL_SYNTHETIC."
+        "Observed pool is USDC/WETH 0.05% via eth_call (virtual reserves from "
+        "in-range L). LVR/cascade still arb a CPMM of those reserves along a "
+        "CEX path — not the pool's tick map. Mix stays unidentified. Graph "
+        "hosted subgraphs remain UNAVAILABLE. Flagship reports/ are STRUCTURAL_SYNTHETIC. "
+        "paper_arb has extractor=False; no transaction is signed."
     )
     return out

@@ -10,24 +10,29 @@ are never mixed silently.
 | Object | Kind | What it is not |
 | --- | --- | --- |
 | `Pool`, cascade, planted `estimate_weight` | STRUCTURAL_SYNTHETIC | A Uniswap/Aave deployment |
-| Tick walk in `ticks.py` | STRUCTURAL_SYNTHETIC | A v3 NFT, bitmap, factory, or fee growth |
-| `extractable_end_spot_gap` | STRUCTURAL_SYNTHETIC | MEV extraction, a sandwich, a mempool bot |
+| Tick walk in `ticks.py` / `bitmap.py` | STRUCTURAL_SYNTHETIC | A v3 NFT, factory, or mainnet feeGrowthGlobal |
+| `extractable_end_spot_gap` / `paper_arb_pnl_usdc` | STRUCTURAL_SYNTHETIC / HYBRID | A sandwich, mempool bot, or signed tx |
 | CoinGecko ETH/USD chart | REAL_DERIVED | Uniswap v3 pool reserves or Aave HF |
-| LVR/cascade on that chart | HYBRID | A mainnet pool we observed |
+| `eth_call` USDC/WETH 0.05% `0x88e6…5640` | REAL | TVL, tick map as a whole, or a swap we sent |
+| LVR on that snapshot + CEX path | HYBRID | A Uniswap fee-tier backtest |
+| LVR/cascade on CoinGecko only | HYBRID | A mainnet pool we observed |
 | `tests` supplied path | STRUCTURAL_SYNTHETIC | Graph empirics |
 
 ## What this environment could not reach (not faked)
 
-- The Graph hosted Uniswap v3 / Aave subgraphs: HTTP 301 to `error.thegraph.com`
-- A live pool’s ticks, fees, or liquidations
-- Origin rename of `tmp-003f74d86dd2afc8`: host UI, not git
+- The Graph hosted Uniswap v3 / Aave subgraphs: hosted service unreachable
+- Origin rename of `tmp-003f74d86dd2afc8`: host UI, not git. Public names are the two GitHub remotes.
+
+## Observed mainnet pool
+
+`observed.fetch_usdc_weth_005` is a read-only `eth_call` (slot0, liquidity, fee, spacing, one tickBitmap word) against public RPCs. Virtual ETH/USDC reserves come from in-range L. `lvr_on_observed_pool` arbs a CPMM of those reserves along a CEX path. That is not the pool’s NFT manager or a swap we sent.
 
 ## Mix / LVR / cascade on a path we did not plant
 
 `ols_two_instruments` has no `planted_w`. A CoinGecko series alone is
 **unidentified**. `lvr_on_external_path` arbs a *synthetic* `Pool` onto that
-series. `cascade_marks_on_external_path` marks a *synthetic* `Position`.
-That is hybrid accounting on a public path, not a pool we scraped.
+series. `lvr_on_observed_pool` starts from the USDC/WETH virtual-reserve
+snapshot. `cascade_marks_on_external_path` marks a *synthetic* `Position`.
 
 ## FI-2010
 

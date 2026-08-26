@@ -14,7 +14,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("cases")
     sub.add_parser("validate-assessment")
     sub.add_parser("challenge-twap")
-    sub.add_parser("empirics", help="Public ETH path on a synthetic pool; Graph recorded unavailable")
+    sub.add_parser("empirics", help="CoinGecko + eth_call USDC/WETH 0.05%; Graph recorded unavailable")
     args = p.parse_args(argv)
     if args.cmd == "cases":
         from defxlab.cases import write_reports

@@ -21,11 +21,11 @@ The two public GitHub remotes exist. See [PACKAGING.md](PACKAGING.md). This Orig
 
 ## LVR: three numbers, none a live backtest
 
-`lvr_proxy` is rebalancer minus LP on a discrete arb path. `continuous_lvr_v0_approx` is n·σ²/8·V0. `continuous_lvr_path_integral` is Σ(σ²/8)V_t. `lvr_on_external_path` is the discrete proxy on a public *price series* with a synthetic pool. None is a Uniswap fee-tier recommendation. The Graph hosted subgraph is dead here (recorded UNAVAILABLE).
+`lvr_proxy` is rebalancer minus LP on a discrete arb path. `continuous_lvr_v0_approx` is n·σ²/8·V0. `continuous_lvr_path_integral` is Σ(σ²/8)V_t. `lvr_on_observed_pool` starts from USDC/WETH 0.05% virtual reserves via `eth_call`, then arbs a CPMM along a CEX path. None is a Uniswap fee-tier recommendation. The Graph hosted subgraph is dead here (recorded UNAVAILABLE).
 
 ## Concentrated liquidity stops at the band edge
 
-`swap_in_range_fee_free` still refuses to leave (pa, pb). `ticks.py` is a fee-free tick walk with `liquidity_net`. There is still no NFT, packed bitmap, protocol fee, or factory.
+`swap_in_range_fee_free` still refuses to leave (pa, pb). `ticks.py` skips uninitialized ticks and can charge `fee_pips`. `bitmap.py` matches the Uniswap word/bit layout. There is still no NFT, factory, or protocol-fee split.
 
 ## Queue / message tape
 
@@ -33,4 +33,4 @@ Not this repository. FI-2010 lives on the execution-stress lab as an optional lo
 
 ## Sequencer, OEV, bad-debt haircut
 
-`extractable_end_spot_gap` re-labels the two-sequence toy (`live_mempool=False`, `extractor=False`). It is not a sandwich. Insolvency socialisation is absent.
+`extractable_end_spot_gap` re-labels the two-sequence toy. `paper_arb_pnl_usdc` marks a one-jump pin to an external price. Both have `live_mempool=False` and `extractor=False`. Insolvency socialisation is absent.

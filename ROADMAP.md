@@ -6,9 +6,9 @@ Closed items stay in git. Open items are identification problems, not a backlog.
 
 - Planted mixing-weight OLS in `mix.py` recovers `w` on synthetic instruments (`hat_w` within 0.08 of 0.4 on seed 7, n=80).
 - Pre-specified `(σ, f)` LVR grid in `lvr.PRE_SPECIFIED_LVR_GRID`. Discrete proxy, n·σ²/8·V0, and Σ(σ²/8)V_t are reported. Cells were not added after seeing signs.
-- Fee-free tick walk in `ticks.py` (still labelled not-Uniswap). Band-edge refusal in `swap_in_range_fee_free` is unchanged.
-- Academic end-spot gap in `mev.extractable_end_spot_gap` (`extractor=False`).
-- Optional CoinGecko path: hybrid LVR/cascade on a synthetic pool/position; mix unidentified without a dump instrument.
+- Tick walk that skips uninitialized ticks, pip fee on input, Uniswap word/bit bitmap (`bitmap.py`). Band-edge refusal in `swap_in_range_fee_free` is unchanged. Still not an NFT/factory.
+- Academic end-spot gap and paper arb PnL (`extractor=False`, no signed tx).
+- Optional CoinGecko path plus read-only `eth_call` of USDC/WETH 0.05% (`0x88e6…5640`). Mix unidentified without a dump instrument.
 
 ## Open
 
@@ -22,11 +22,11 @@ Closed items stay in git. Open items are identification problems, not a backlog.
 
 ### Continuous LVR along V_t
 
-**Closed as a Riemann sum on this path.** Open as the Milionis stochastic integral / fee-adjusted LVR on a *live* pool. `lvr_on_external_path` arbs a synthetic `Pool` onto public prices. It is not a Uniswap backtest.
+**Closed as a Riemann sum on this path.** Open as the Milionis stochastic integral / fee-adjusted LVR on the *tick map* of a live pool. `lvr_on_observed_pool` uses virtual reserves from in-range L, not that map.
 
 ### Production concentrated liquidity
 
-**Partially closed as a fee-free tick walk.** Open as NFT, bitmap, fee growth inside L, factory.
+**Partially closed as a tick walk with bitmap word/bit math and pip fees.** Open as NFT, factory, protocol-fee split, and the live tick map as a swap engine.
 
 **Success:** Still labelled not-Uniswap if it ships.
 
