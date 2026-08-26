@@ -34,9 +34,4 @@ Closed items stay in git. Open items are identification problems, not a backlog.
 
 **Closed as a labelled permutation of the toy block.** Open as anything that reads a mempool or signs a transaction — that will not ship here.
 
-### Second repository URL
-
-**Closed on GitHub.** This tree: https://github.com/pavanamthomas/defi-market-microstructure-mechanism-stress-lab  
-Sister lab: https://github.com/pavanamthomas/market-microstructure-execution-stress-lab  
-
-Origin is still `tmp-003f74d86dd2afc8` with this DeFi history on orphan `cursor/defi-market-microstructure-mechanism-stress-lab-f77e`. Do not merge into microstructure `main`. Rename is host UI.
+The execution-stress lab is a separate remote: https://github.com/pavanamthomas/market-microstructure-execution-stress-lab

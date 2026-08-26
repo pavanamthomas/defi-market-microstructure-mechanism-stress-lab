@@ -5,7 +5,7 @@ STRUCTURAL_SYNTHETIC. The Graph hosted Uniswap/Aave subgraphs are dead from
 this environment (301 to error.thegraph.com). That is recorded, not faked.
 
 A price-only series has no mechanical-dump instrument: mix is unidentified.
-This is not a 30% “real data” replacement of the flagship synthetic cases.
+This does not replace the flagship synthetic cases.
 """
 
 from __future__ import annotations

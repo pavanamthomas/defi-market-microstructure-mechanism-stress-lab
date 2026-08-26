@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Second Expert / missing Hard on DeFi restatement magnets. Not imported."""
+"""Second expert items on magnets that only had one."""
 
 from pathlib import Path
 
@@ -12,7 +12,7 @@ def dump(folder: str, it: dict) -> None:
     base = dict(
         repository="defi-market-microstructure-mechanism-stress-lab",
         domain="Tokenomics & Decentralized Finance",
-        revision_notes="magnet coverage: 1 Medium + 1 Hard + ≥2 Expert",
+        revision_notes="second expert on this magnet",
     )
     path = ROOT / folder / f"{it['id']}.yaml"
     path.parent.mkdir(parents=True, exist_ok=True)

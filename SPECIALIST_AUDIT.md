@@ -6,9 +6,4 @@ Still thinner than a production protocol: no NFT/factory; LVR on the observed po
 
 No live chain writes. No import of the LOB lab. No MEV extractor.
 
-No live chain. No import of the LOB lab.
-
-Public GitHub: https://github.com/pavanamthomas/defi-market-microstructure-mechanism-stress-lab  
-Sister lab: https://github.com/pavanamthomas/market-microstructure-execution-stress-lab  
-
-Author: independent research implementation by Pavanam Thomas.
+Sister lab: https://github.com/pavanamthomas/market-microstructure-execution-stress-lab

@@ -1,6 +1,6 @@
 repository: defi-market-microstructure-mechanism-stress-lab
 domain: Tokenomics & Decentralized Finance
-revision_notes: 'magnet coverage: 1 Medium + 1 Hard + ≥2 Expert'
+revision_notes: 'second expert on this magnet'
 id: DF-E3
 difficulty: Hard
 subdomain: liquidation feedback

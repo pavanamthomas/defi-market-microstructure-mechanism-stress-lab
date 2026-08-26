@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1] / "assessment_forge"
 BASE = dict(
     repository="defi-market-microstructure-mechanism-stress-lab",
     domain="Tokenomics & Decentralized Finance",
-    revision_notes="added in packaging pass",
+    revision_notes="added with the tick / empirics work",
 )
 
 

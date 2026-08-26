@@ -4,7 +4,7 @@ Flagship numbers in `reports/` (finite trade, IL, LVR grid, cascade, mix,
 concentrated band-edge refusal) are **STRUCTURAL_SYNTHETIC**. Seed 7.
 
 An optional empirical layer lives in `src/defxlab/empirics.py`. It is not the
-flagship and it is not a 30% “real data” mix of the original protocol. Kinds
+flagship. Kinds
 are never mixed silently.
 
 | Object | Kind | What it is not |
@@ -21,7 +21,6 @@ are never mixed silently.
 ## What this environment could not reach (not faked)
 
 - The Graph hosted Uniswap v3 / Aave subgraphs: hosted service unreachable
-- Origin rename of `tmp-003f74d86dd2afc8`: **no Origin REST route**. `PATCH /v1/origin/repos/...` returns 404. A token cannot rename it. Dashboard only. Do not paste tokens into chat.. Public names are the two GitHub remotes.
 
 ## Observed mainnet pool
 

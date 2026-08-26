@@ -1,6 +1,6 @@
 repository: defi-market-microstructure-mechanism-stress-lab
 domain: Tokenomics & Decentralized Finance
-revision_notes: added in packaging pass
+revision_notes: added with the tick / empirics work
 id: DF-G2
 difficulty: Hard
 subdomain: mixing weight

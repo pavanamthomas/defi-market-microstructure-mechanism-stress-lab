@@ -70,4 +70,4 @@ The protocol asked for twenty-one slots. They live in named files, not as empty 
 | Falsification | seize-and-hold; [docs/WHAT_WOULD_FALSIFY_THIS.md](docs/WHAT_WOULD_FALSIFY_THIS.md) |
 | Counterfactual | `redesign_table()` |
 | Assessment / verification | DF-C4, DF-E3, DF-E4; `rejected_assessment_items/` |
-| Recruiter | [RECRUITER_GAUNTLET.md](RECRUITER_GAUNTLET.md) |
+| Questions | [questions.md](questions.md) |
