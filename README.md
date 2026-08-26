@@ -4,6 +4,8 @@ A constant-product spot can be *right* as a derivative and *wrong* as a trade. A
 
 This is a synthetic mechanism lab — an independent research implementation by Pavanam Thomas. Not an investment product, not a protocol job, not a live-chain bot, and not a sandwich tutorial.
 
+Public GitHub: [defi-market-microstructure-mechanism-stress-lab](https://github.com/pavanamthomas/defi-market-microstructure-mechanism-stress-lab). Isolated sister lab: [market-microstructure-execution-stress-lab](https://github.com/pavanamthomas/market-microstructure-execution-stress-lab).
+
 On a fee-free pool x=y=10,000, selling Δx=2,000 of X at the initial spot of 1 overstates Y received by **20%**. The invariant pays 1,666.67, not 2,000. At Δx=0.01 the two methods can match to four decimals. That match is not a method.
 
 **Try to break it.** Change the oracle clock or the close factor and predict n_liquidated before running.

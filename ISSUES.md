@@ -1,10 +1,19 @@
 # Issues
 
-These are unresolved identification questions. They are not GitHub tickets: this Origin environment does not expose a second issue tracker, and inventing issue numbers would be fake activity.
+Unresolved identification questions. The same items are open on GitHub:
 
-## Packaging (blocks recruiter-facing isolation)
+| # | Question |
+| --- | --- |
+| [#1](https://github.com/pavanamthomas/defi-market-microstructure-mechanism-stress-lab/issues/1) | Mixing weight on a mix we did not plant |
+| [#2](https://github.com/pavanamthomas/defi-market-microstructure-mechanism-stress-lab/issues/2) | LVR: three numbers, none a live backtest |
+| [#3](https://github.com/pavanamthomas/defi-market-microstructure-mechanism-stress-lab/issues/3) | Concentrated liquidity stops at the band edge |
+| [#4](https://github.com/pavanamthomas/defi-market-microstructure-mechanism-stress-lab/issues/4) | Sequencer, OEV, bad-debt haircut |
 
-The protocol asked for two repositories. This clone has one remote (`tmp-003f74d86dd2afc8`). Microstructure is `main`. This DeFi tree is orphan branch `cursor/defi-market-microstructure-mechanism-stress-lab-f77e`. Until that branch is pushed to a new remote named `defi-market-microstructure-mechanism-stress-lab`, a recruiter still sees one project. See [PACKAGING.md](PACKAGING.md).
+Sister lab issues: https://github.com/pavanamthomas/market-microstructure-execution-stress-lab/issues
+
+## Packaging
+
+The two public GitHub remotes exist. See [PACKAGING.md](PACKAGING.md). This Origin project is still named `tmp-003f74d86dd2afc8`.
 
 ## Mixing weight on a mix we did not plant
 
